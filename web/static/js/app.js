@@ -33,6 +33,24 @@ const brandColor = (slug) => {
   return EXTRA_COLORS[h % EXTRA_COLORS.length];
 };
 
+/* ---------- Logos das marcas ---------- */
+const Brands = { map: {} };
+Brands.ready = api("/brands").then((list) => list.forEach((b) => (Brands.map[b.slug] = b))).catch(() => {});
+
+function initials(name) {
+  if (name.length <= 4) return name.toUpperCase();          // BYD, GWM, MG, Kia
+  const words = name.split(/[\s-]+/).filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+}
+
+/* Logo da marca; se não houver SVG, um selo com as iniciais na cor da marca. */
+function brandMark(slug, name, size = "sm") {
+  const logo = Brands.map[slug]?.logo_url;
+  return logo
+    ? `<span class="brand-mark brand-mark-${size}" title="${name}"><img src="${logo}" alt="${name}" loading="lazy"></span>`
+    : `<span class="brand-mark brand-mark-${size} is-mono" style="--c:${brandColor(slug)}" title="${name}">${initials(name)}</span>`;
+}
+
 /* ---------- Bandeja de comparação (salva no navegador) ---------- */
 const Compare = {
   key: "volt-compare",

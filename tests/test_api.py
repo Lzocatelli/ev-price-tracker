@@ -74,3 +74,11 @@ def test_press_image_overrides_wikimedia():
         assert any(r["image_url"] == "/static/img/modelos/byd-d1.jpg" for r in rows)
     finally:
         foto.unlink()
+
+
+def test_brand_logos():
+    brands = {b["slug"]: b for b in client.get("/api/brands").json()}
+    assert brands["volvo"]["logo_url"] == "/static/img/marcas/volvo.svg"
+    assert client.get(brands["volvo"]["logo_url"]).status_code == 200
+    # Marca sem SVG fica sem logo (o site mostra um selo com as iniciais).
+    assert brands["byd"]["logo_url"] is None

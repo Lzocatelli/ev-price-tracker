@@ -56,6 +56,20 @@ api("/overview").then((o) => {
   }
 });
 
+/* ---------- Faixa de logos (clique filtra pela marca) ---------- */
+Brands.ready.then(() => {
+  const list = Object.values(Brands.map).sort((a, b) => a.name.localeCompare(b.name));
+  const item = (b) => `<button class="marquee-item" data-brand="${b.slug}" type="button">${brandMark(b.slug, b.name, "md")}<span>${b.name}</span></button>`;
+  // Lista duplicada para o loop da animação não ter emenda.
+  document.getElementById("brand-marquee").innerHTML = list.map(item).join("") + list.map(item).join("");
+  document.getElementById("brand-marquee").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-brand]"); if (!btn) return;
+    document.getElementById("f-brand").value = btn.dataset.brand;
+    state.brand = btn.dataset.brand; load();
+    document.getElementById("explorar").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
 /* ---------- Filtros ---------- */
 const state = { category: "", brand: "", q: "", max_price: "", zero_km: "true", order: "price_asc" };
 let maxRange = 500;
@@ -103,7 +117,7 @@ function card(v, i) {
       <span class="badge ${v.is_zero_km ? "badge-new" : ""}">${fmt.year(v)}</span>
     </a>
     <div class="card-body">
-      <div class="card-brand">${v.brand} · ${v.category ?? "—"}</div>
+      <div class="card-brand">${brandMark(v.brand_slug, v.brand)}${v.brand} · ${v.category ?? "—"}</div>
       <h3 class="card-title">${v.model}</h3>
       <div class="card-version">${v.version}</div>
       <div class="card-price">${fmt.brl(v.price_brl)}</div>
@@ -124,7 +138,7 @@ async function load() {
   const grid = document.getElementById("grid");
   grid.innerHTML = Array(6).fill('<div class="skeleton"></div>').join("");
   try {
-    const rows = await api("/vehicles", { ...state, limit: 200 });
+    const [rows] = await Promise.all([api("/vehicles", { ...state, limit: 200 }), Brands.ready]);
     maxRange = Math.max(500, ...rows.map((r) => r.range_inmetro_km || 0));
     document.getElementById("result-count").textContent = `${rows.length} ${rows.length === 1 ? "versão" : "versões"}`;
     grid.innerHTML = rows.length ? rows.map(card).join("")
@@ -137,14 +151,14 @@ async function load() {
 load();
 
 /* ---------- Marcas frente a frente ---------- */
-api("/brands/stats").then((all) => {
+Promise.all([api("/brands/stats"), Brands.ready]).then(([all]) => {
   // Com muitas marcas, mostramos as que têm mais versões 0 km (as outras aparecem no gráfico).
   const stats = [...all].sort((a, b) => b.versions - a.versions).slice(0, 8)
     .sort((a, b) => Number(a.avg_price) - Number(b.avg_price));
   document.getElementById("brand-cards").innerHTML = stats.map((b) => `
     <article class="brand-card reveal" style="--glow:${brandColor(b.slug)}">
       <p class="eyebrow" style="color:${brandColor(b.slug)}">${b.versions} versões 0 km</p>
-      <h3>${b.name}</h3>
+      <h3 class="brand-title">${brandMark(b.slug, b.name, "lg")}${b.name}</h3>
       <dl>
         <div><dt>Preço médio</dt><dd>${fmt.brlShort(b.avg_price)}</dd></div>
         <div><dt>A partir de</dt><dd>${fmt.brlShort(b.min_price)}</dd></div>

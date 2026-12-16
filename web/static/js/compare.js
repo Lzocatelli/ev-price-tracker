@@ -23,6 +23,7 @@ async function render(items) {
     card.hidden = true;
     return;
   }
+  await Brands.ready;
   const cars = await Promise.all(items.map((i) => api(`/vehicles/${i.id}`).catch(() => null)));
   const valid = cars.filter(Boolean);
   box.style.setProperty("--cols", valid.length);
@@ -31,7 +32,7 @@ async function render(items) {
     <div class="col-head">
       <a class="card-media" href="/modelo/${v.model_slug}">${carImage(v)}</a>
       <div class="inner">
-        <div class="card-brand">${v.brand}</div>
+        <div class="card-brand">${brandMark(v.brand_slug, v.brand)}${v.brand}</div>
         <h3 class="card-title">${v.model}</h3>
         <div class="card-version">${v.version}</div>
       </div>

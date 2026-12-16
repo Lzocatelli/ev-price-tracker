@@ -33,6 +33,14 @@ PRESS_EXTS = (".webp", ".jpg", ".jpeg", ".png")
 CREDITS_CSV = WEB_DIR.parent / "database" / "seeds" / "press_images.csv"
 
 
+LOGO_DIR = WEB_DIR / "static" / "img" / "marcas"
+
+
+def brand_logo(slug: str) -> str | None:
+    """Logo em web/static/img/marcas/<slug>.svg, se existir."""
+    return f"/static/img/marcas/{slug}.svg" if (LOGO_DIR / f"{slug}.svg").exists() else None
+
+
 def press_credits() -> dict[str, str]:
     """Lê os créditos das fotos oficiais (slug -> texto)."""
     if not CREDITS_CSV.exists():
@@ -131,11 +139,12 @@ def overview(conn: psycopg.Connection = Depends(get_conn)):
 
 @api.get("/brands", response_model=list[Brand])
 def list_brands(conn: psycopg.Connection = Depends(get_conn)):
-    return conn.execute(
-        """SELECT b.id, b.name, b.slug, b.logo_url, COUNT(m.id) AS models_count
+    rows = conn.execute(
+        """SELECT b.id, b.name, b.slug, COUNT(m.id) AS models_count
            FROM brands b LEFT JOIN models m ON m.brand_id = b.id
            GROUP BY b.id ORDER BY b.name"""
     ).fetchall()
+    return [{**r, "logo_url": brand_logo(r["slug"])} for r in rows]
 
 
 @api.get("/brands/stats", response_model=list[BrandStats])

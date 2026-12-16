@@ -34,9 +34,9 @@ async function select(versionId, row) {
   drawHistory(await api(`/vehicles/${versionId}`));
 }
 
-api(`/models/${slug}`).then((m) => {
+Promise.all([api(`/models/${slug}`), Brands.ready]).then(([m]) => {
   document.title = `${m.brand} ${m.model} · Volt`;
-  document.getElementById("model-eyebrow").textContent = `${m.brand} · ${m.category ?? "Elétrico"}`;
+  document.getElementById("model-eyebrow").innerHTML = `${brandMark(m.brand_slug, m.brand, "md")}${m.brand} · ${m.category ?? "Elétrico"}`;
   document.getElementById("model-name").textContent = m.model;
   if (m.image_url) {
     const img = document.getElementById("model-img");
