@@ -268,3 +268,24 @@ h3 { font-size: 1.2rem; margin: 0; font-weight: 600; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ============ Tratamento "campanha" das fotos ============ */
+.card-media img, .compare .col-head .card-media img {
+  object-position: center 62%;
+  filter: saturate(1.08) contrast(1.06) brightness(.95);
+}
+.card-media::after { /* luz de estúdio + sombra embaixo, como em material de lançamento */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(255,255,255,.06), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(7,8,11,.55) 100%);
+}
+.card:hover .card-media img { filter: saturate(1.15) contrast(1.08) brightness(1); }
+.model-hero-img { filter: saturate(1.08) contrast(1.06); }
+.model-hero::before { /* escurece a esquerda para o título ler bem sobre qualquer foto */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(7,8,11,.75) 0%, rgba(7,8,11,.2) 45%, transparent 70%);
+}
+.model-hero-inner { z-index: 2; }
+.page-model .nav:not(.is-scrolled) { background: linear-gradient(180deg, rgba(7,8,11,.7), transparent); }
+.page-model .nav:not(.is-scrolled) .nav-links { color: #d6dae1; }

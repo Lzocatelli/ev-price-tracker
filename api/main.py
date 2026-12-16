@@ -6,6 +6,7 @@ Site:    http://localhost:8000
 Docs:    http://localhost:8000/docs  (Swagger gerado automaticamente)
 """
 
+import csv
 from pathlib import Path
 from typing import Literal
 
@@ -27,6 +28,34 @@ app = FastAPI(
     description="Preços FIPE e autonomia de carros elétricos no Brasil",
     version="0.2.0",
 )
+PRESS_DIR = WEB_DIR / "static" / "img" / "modelos"
+PRESS_EXTS = (".webp", ".jpg", ".jpeg", ".png")
+CREDITS_CSV = WEB_DIR.parent / "database" / "seeds" / "press_images.csv"
+
+
+def press_credits() -> dict[str, str]:
+    """Lê os créditos das fotos oficiais (slug -> texto)."""
+    if not CREDITS_CSV.exists():
+        return {}
+    with open(CREDITS_CSV, encoding="utf-8") as f:
+        return {r["model_slug"]: r["credit"] for r in csv.DictReader(f) if r.get("model_slug")}
+
+
+def with_press_image(row: dict, credits: dict[str, str]) -> dict:
+    """Se existir foto oficial em web/static/img/modelos/<slug>.*, ela vence a da Wikimedia."""
+    for ext in PRESS_EXTS:
+        if (PRESS_DIR / f"{row['model_slug']}{ext}").exists():
+            row["image_url"] = f"/static/img/modelos/{row['model_slug']}{ext}"
+            row["image_credit"] = credits.get(row["model_slug"], "Divulgação")
+            break
+    return row
+
+
+def apply_press_images(rows: list[dict]) -> list[dict]:
+    credits = press_credits()
+    return [with_press_image(r, credits) for r in rows]
+
+
 app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
 api = APIRouter(prefix="/api")
@@ -169,7 +198,7 @@ def list_vehicles(
 
     where = f"WHERE {' AND '.join(filters)}" if filters else ""
     sql = f"SELECT * FROM ({LATEST_PRICES_SQL}) t {where} ORDER BY {ORDER_OPTIONS[order]} LIMIT %s"
-    return conn.execute(sql, [*params, limit]).fetchall()
+    return apply_press_images(conn.execute(sql, [*params, limit]).fetchall())
 
 
 @api.get("/vehicles/{version_id}", response_model=VehicleDetail)
@@ -179,6 +208,7 @@ def get_vehicle(version_id: int, conn: psycopg.Connection = Depends(get_conn)):
     ).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Versão não encontrada")
+    row = apply_press_images([row])[0]
 
     history = price_history(version_id, conn)
     change = None
@@ -196,6 +226,17 @@ def get_history(version_id: int, conn: psycopg.Connection = Depends(get_conn)):
     return history
 
 
+@api.get("/models")
+def list_models(conn: psycopg.Connection = Depends(get_conn)):
+    """Lista de modelos com o slug (útil para nomear as fotos oficiais)."""
+    rows = conn.execute(
+        """SELECT m.slug AS model_slug, b.name AS brand, m.name AS model,
+                  m.image_url, m.image_credit
+           FROM models m JOIN brands b ON b.id = m.brand_id ORDER BY b.name, m.name"""
+    ).fetchall()
+    return apply_press_images(rows)
+
+
 @api.get("/models/{slug}", response_model=ModelPage)
 def get_model(slug: str, conn: psycopg.Connection = Depends(get_conn)):
     versions = conn.execute(
@@ -205,6 +246,7 @@ def get_model(slug: str, conn: psycopg.Connection = Depends(get_conn)):
     ).fetchall()
     if not versions:
         raise HTTPException(status_code=404, detail="Modelo não encontrado")
+    versions = apply_press_images(versions)
     v = versions[0]
     return {
         "brand": v["brand"], "brand_slug": v["brand_slug"], "model": v["model"],

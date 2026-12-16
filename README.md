@@ -47,6 +47,10 @@ A FIPE não informa autonomia nem bateria. Esses dados ficam em `database/seeds/
 
 ### Imagens
 
+**Fotos oficiais (recomendado):** coloque fotos de divulgação das montadoras em `web/static/img/modelos/<slug-do-modelo>.jpg` (ex.: `byd-dolphin.jpg`) e o crédito em `database/seeds/press_images.csv`. Elas têm prioridade sobre a Wikimedia. Veja `web/static/img/modelos/LEIA-ME.md` e a lista de slugs em `/api/models`.
+
+**Wikimedia (automático):**
+
 `scrapers/fetch_images.py` usa a página de cada modelo na Wikipédia (mapeada em `database/seeds/wikipedia_pages.csv`) e grava a foto principal com autor e licença. As requisições são sequenciais, com User-Agent identificado e respeitando o `Retry-After` da Wikimedia.
 
 ## Como rodar a coleta
