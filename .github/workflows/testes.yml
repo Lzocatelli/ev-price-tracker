@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r scrapers/requirements.txt -r api/requirements.txt
-      - name: Carregar dados (sem internet: só os CSVs do repositório)
+      - name: "Carregar dados (só os CSVs do repositório, sem internet)"
         run: |
           python scrapers/load_fipe.py
           python scrapers/load_specs.py
