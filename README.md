@@ -1,4 +1,4 @@
-# EV Price Tracker 🇧🇷⚡
+# EV Price Tracker 🇧🇷
 
 Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela FIPE como fonte principal.
 
