@@ -19,3 +19,108 @@ Volvo,EX30,EX30,SUV
 Volvo,EX40,EX40,SUV
 Volvo,EX90,EX90,SUV
 Volvo,XC 40,XC40,SUV
+Audi,A6 Avant E-Tron,A6 Avant e-tron,Sedã
+Audi,A6 Sport. e-tron,A6 Sportback e-tron,Sedã
+Audi,E-TRON GT,e-tron GT,Esportivo
+Audi,RS E-TRON GT,RS e-tron GT,Esportivo
+Audi,RS E-Tron GT,RS e-tron GT,Esportivo
+Audi,E-TRON S Sportback,e-tron,SUV
+Audi,E-TRON Sportb,e-tron Sportback,SUV
+Audi,E-TRON Sportback,e-tron Sportback,SUV
+Audi,E-TRON,e-tron,SUV
+Audi,Q6 E-TRON,Q6 e-tron,SUV
+Audi,Q6 E-Tron,Q6 e-tron,SUV
+Audi,SQ6,SQ6 e-tron,SUV
+Audi,Q8 E-TRON,Q8 e-tron,SUV
+Audi,SQ8,SQ8 e-tron,SUV
+BMW,i3,i3,Hatch
+BMW,i4,i4,Sedã
+BMW,i5,i5,Sedã
+BMW,i7,i7,Sedã
+BMW,iX 1,iX1,SUV
+BMW,iX 2,iX2,SUV
+BMW,iX 3,iX3,SUV
+BMW,iX,iX,SUV
+Cadillac,LYRIQ,Lyriq,SUV
+Caoa Chery,iCar,iCar EQ1,Subcompacto
+Citroën,Ë-Jumpy,ë-Jumpy,Utilitário
+Denza,D9,D9,Monovolume
+Denza,Z9 GT,Z9 GT,Esportivo
+Fiat,500e,500e,Subcompacto
+Fiat,E-Scudo,E-Scudo,Utilitário
+Ford,E-TRANSIT,E-Transit,Utilitário
+Ford,Mustang Mach-E,Mustang Mach-E,SUV
+GAC,AION ES,Aion ES,Sedã
+GAC,AION UT,Aion UT,Hatch
+GAC,AION V,Aion V,SUV
+GAC,AION Y,Aion Y,SUV
+GAC,HYPTEC HT,Hyptec HT,SUV
+GEELY,EX2,EX2,Subcompacto
+GEELY,EX5,EX5,SUV
+GM - Chevrolet,BLAZER EV,Blazer EV,SUV
+GM - Chevrolet,BOLT EUV,Bolt EUV,SUV
+GM - Chevrolet,BOLT EV,Bolt EV,Hatch
+GM - Chevrolet,CAPTIVA EV,Captiva EV,SUV
+GM - Chevrolet,EQUINOX EV,Equinox EV,SUV
+GM - Chevrolet,SPARK EUV,Spark EUV,SUV
+Hyundai,IONIQ 5,Ioniq 5,SUV
+Hyundai,KONA EV,Kona EV,SUV
+JAC,E-J7,e-J7,Sedã
+JAC,E-JS1 City Cargo,e-JS1 Cargo,Utilitário
+JAC,e-JS1,e-JS1,Subcompacto
+JAC,e-JS4,e-JS4,SUV
+JAC,E-JT,e-JT,Utilitário
+JAC,E-JV,e-JV,Utilitário
+JAC,iEV 20,iEV20,Subcompacto
+JAC,iEV 40,iEV40,SUV
+JAC,iEV 330P,iEV330P,Utilitário
+JAC,iEV 350T,iEV350T,Utilitário
+JAC,iEV 750V,iEV750V,Utilitário
+Jaguar,I-Pace,I-Pace,SUV
+Kia Motors,EV5,EV5,SUV
+Kia Motors,EV9,EV9,SUV
+Leapmotor,B10,B10,SUV
+Leapmotor,C10,C10,SUV
+Lexus,ES-500e,ES 500e,Sedã
+Lexus,RZ-500e,RZ 500e,SUV
+Mercedes-Benz,EQA,EQA,SUV
+Mercedes-Benz,EQB,EQB,SUV
+Mercedes-Benz,EQC,EQC,SUV
+Mercedes-Benz,EQE 300 SUV,EQE SUV,SUV
+Mercedes-Benz,EQE 350+ SUV,EQE SUV,SUV
+Mercedes-Benz,EQE 53 SUV,EQE SUV,SUV
+Mercedes-Benz,EQE,EQE,Sedã
+Mercedes-Benz,EQS 450 SUV,EQS SUV,SUV
+Mercedes-Benz,EQS 450+ SUV,EQS SUV,SUV
+Mercedes-Benz,EQS,EQS,Sedã
+Mercedes-Benz,eSprinter,eSprinter,Utilitário
+MG,4 Urban,MG4 Urban,Hatch
+MG,4,MG4,Hatch
+MG,Cyberster,Cyberster,Esportivo
+MG,IM6,IM6,SUV
+MG,S5,S5,SUV
+MINI,Aceman,Aceman,SUV
+MINI,COOPER John Works Aceman,Aceman JCW,SUV
+MINI,COOPER John Works E,Cooper JCW E,Hatch
+MINI,COOPER Country.,Countryman SE,SUV
+MINI,COOPER,Cooper,Hatch
+NETA,AYA,Aya,SUV
+NETA,X,X,SUV
+Nissan,LEAF,Leaf,Hatch
+Omoda,E5,E5,SUV
+Peugeot,E-Expert,e-Expert,Utilitário
+Peugeot,e-2008,e-2008,SUV
+Peugeot,e-208,e-208,Hatch
+Porsche,Macan,Macan Electric,SUV
+Porsche,Taycan,Taycan,Esportivo
+Renault,KWID,Kwid E-Tech,Subcompacto
+Renault,Kangoo,Kangoo E-Tech,Utilitário
+Renault,Megane E-Tech,Megane E-Tech,SUV
+Renault,ZOE,Zoe,Hatch
+SERES,SERES 3,Seres 3,SUV
+SERES,SERES 5,Seres 5,SUV
+Toyota,bZ4X,bZ4X,SUV
+VW - VolksWagen,ID.4,ID.4,SUV
+ZEEKR,001,001,Sedã
+ZEEKR,7X,7X,SUV
+ZEEKR,X,X,SUV

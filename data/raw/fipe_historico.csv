@@ -1,0 +1,741 @@
+brand,model_raw,model_year,is_zero_km,fuel,fipe_code,price_raw,reference_month
+Audi,A6 Avant E-Tron S-Line,2027,False,Elétrico,008332-1,"R$ 631.598,00",dezembro de 2026
+Audi,A6 Avant E-Tron S-Line,2027,False,Elétrico,008332-1,"R$ 636.115,00",novembro de 2026
+Audi,A6 Avant E-Tron S-Line,2027,False,Elétrico,008332-1,"R$ 641.893,00",outubro de 2026
+Audi,A6 Avant E-Tron S-Line,32000,True,Elétrico,008332-1,"R$ 707.553,00",dezembro de 2026
+Audi,A6 Avant E-Tron S-Line,32000,True,Elétrico,008332-1,"R$ 706.712,00",novembro de 2026
+Audi,A6 Avant E-Tron S-Line,32000,True,Elétrico,008332-1,"R$ 699.993,00",outubro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),2025,False,Elétrico,008315-1,"R$ 539.805,00",dezembro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),2025,False,Elétrico,008315-1,"R$ 534.598,00",novembro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),2025,False,Elétrico,008315-1,"R$ 516.520,00",outubro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),2026,False,Elétrico,008315-1,"R$ 553.660,00",dezembro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),2026,False,Elétrico,008315-1,"R$ 573.741,00",novembro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),2026,False,Elétrico,008315-1,"R$ 578.952,00",outubro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),32000,True,Elétrico,008315-1,"R$ 633.990,00",dezembro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),32000,True,Elétrico,008315-1,"R$ 629.990,00",novembro de 2026
+Audi,A6 Sport. e-tron Perf. Black (Elétrico),32000,True,Elétrico,008315-1,"R$ 650.990,00",outubro de 2026
+Audi,E-TRON GT Aut. (Elétrico),2023,False,Elétrico,008295-3,"R$ 405.575,00",dezembro de 2026
+Audi,E-TRON GT Aut. (Elétrico),2023,False,Elétrico,008295-3,"R$ 420.286,00",novembro de 2026
+Audi,E-TRON GT Aut. (Elétrico),2023,False,Elétrico,008295-3,"R$ 435.530,00",outubro de 2026
+Audi,E-TRON GT Aut. (Elétrico),2024,False,Elétrico,008295-3,"R$ 467.884,00",dezembro de 2026
+Audi,E-TRON GT Aut. (Elétrico),2024,False,Elétrico,008295-3,"R$ 466.356,00",novembro de 2026
+Audi,E-TRON GT Aut. (Elétrico),2024,False,Elétrico,008295-3,"R$ 471.875,00",outubro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2020,False,Elétrico,008258-9,"R$ 249.257,00",dezembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2020,False,Elétrico,008258-9,"R$ 258.052,00",novembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2020,False,Elétrico,008258-9,"R$ 255.862,00",outubro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2021,False,Elétrico,008258-9,"R$ 256.080,00",dezembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2021,False,Elétrico,008258-9,"R$ 265.129,00",novembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2021,False,Elétrico,008258-9,"R$ 267.537,00",outubro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2022,False,Elétrico,008258-9,"R$ 264.335,00",dezembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2022,False,Elétrico,008258-9,"R$ 273.923,00",novembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2022,False,Elétrico,008258-9,"R$ 283.859,00",outubro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2023,False,Elétrico,008258-9,"R$ 312.628,00",dezembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2023,False,Elétrico,008258-9,"R$ 323.967,00",novembro de 2026
+Audi,E-TRON Performa. Black Aut. (Elétrico),2023,False,Elétrico,008258-9,"R$ 335.718,00",outubro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2020,False,Elétrico,008257-0,"R$ 220.355,00",dezembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2020,False,Elétrico,008257-0,"R$ 228.348,00",novembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2020,False,Elétrico,008257-0,"R$ 236.631,00",outubro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2021,False,Elétrico,008257-0,"R$ 259.093,00",dezembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2021,False,Elétrico,008257-0,"R$ 268.491,00",novembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2021,False,Elétrico,008257-0,"R$ 278.230,00",outubro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2022,False,Elétrico,008257-0,"R$ 274.782,00",dezembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2022,False,Elétrico,008257-0,"R$ 281.264,00",novembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2022,False,Elétrico,008257-0,"R$ 285.186,00",outubro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2023,False,Elétrico,008257-0,"R$ 338.466,00",dezembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2023,False,Elétrico,008257-0,"R$ 340.887,00",novembro de 2026
+Audi,E-TRON Performace Aut. (Elétrico),2023,False,Elétrico,008257-0,"R$ 343.983,00",outubro de 2026
+Audi,E-TRON S Sportback Quat. Aut. (Elétrico),2022,False,Elétrico,008273-2,"R$ 324.415,00",dezembro de 2026
+Audi,E-TRON S Sportback Quat. Aut. (Elétrico),2022,False,Elétrico,008273-2,"R$ 326.735,00",novembro de 2026
+Audi,E-TRON S Sportback Quat. Aut. (Elétrico),2022,False,Elétrico,008273-2,"R$ 329.703,00",outubro de 2026
+Audi,E-TRON S Sportback Quat. Aut. (Elétrico),2023,False,Elétrico,008273-2,"R$ 348.361,00",dezembro de 2026
+Audi,E-TRON S Sportback Quat. Aut. (Elétrico),2023,False,Elétrico,008273-2,"R$ 350.853,00",novembro de 2026
+Audi,E-TRON S Sportback Quat. Aut. (Elétrico),2023,False,Elétrico,008273-2,"R$ 354.040,00",outubro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2020,False,Elétrico,008260-0,"R$ 254.043,00",dezembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2020,False,Elétrico,008260-0,"R$ 247.590,00",novembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2020,False,Elétrico,008260-0,"R$ 239.218,00",outubro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2021,False,Elétrico,008260-0,"R$ 265.148,00",dezembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2021,False,Elétrico,008260-0,"R$ 270.153,00",novembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2021,False,Elétrico,008260-0,"R$ 274.219,00",outubro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2022,False,Elétrico,008260-0,"R$ 271.777,00",dezembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2022,False,Elétrico,008260-0,"R$ 276.907,00",novembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2022,False,Elétrico,008260-0,"R$ 283.719,00",outubro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2023,False,Elétrico,008260-0,"R$ 332.072,00",dezembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2023,False,Elétrico,008260-0,"R$ 344.117,00",novembro de 2026
+Audi,E-TRON Sportb. Perf.Black Aut.(Elétrico),2023,False,Elétrico,008260-0,"R$ 337.150,00",outubro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2020,False,Elétrico,008259-7,"R$ 234.764,00",dezembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2020,False,Elétrico,008259-7,"R$ 243.279,00",novembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2020,False,Elétrico,008259-7,"R$ 252.103,00",outubro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2021,False,Elétrico,008259-7,"R$ 279.387,00",dezembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2021,False,Elétrico,008259-7,"R$ 269.940,00",novembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2021,False,Elétrico,008259-7,"R$ 272.392,00",outubro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2022,False,Elétrico,008259-7,"R$ 301.746,00",dezembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2022,False,Elétrico,008259-7,"R$ 312.691,00",novembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2022,False,Elétrico,008259-7,"R$ 307.993,00",outubro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2023,False,Elétrico,008259-7,"R$ 332.999,00",dezembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2023,False,Elétrico,008259-7,"R$ 345.077,00",novembro de 2026
+Audi,E-TRON Sportback Perf. Aut. (Elétrico),2023,False,Elétrico,008259-7,"R$ 356.810,00",outubro de 2026
+Audi,Q6 E-TRON Quattro Perf. Black (Elétrico),2025,False,Elétrico,008309-7,"R$ 463.109,00",dezembro de 2026
+Audi,Q6 E-TRON Quattro Perf. Black (Elétrico),2025,False,Elétrico,008309-7,"R$ 472.169,00",novembro de 2026
+Audi,Q6 E-TRON Quattro Perf. Black (Elétrico),2025,False,Elétrico,008309-7,"R$ 456.202,00",outubro de 2026
+Audi,Q6 E-TRON Quattro Perf. Black (Elétrico),32000,True,Elétrico,008309-7,"R$ 574.103,00",dezembro de 2026
+Audi,Q6 E-TRON Quattro Perf. Black (Elétrico),32000,True,Elétrico,008309-7,"R$ 585.335,00",novembro de 2026
+Audi,Q6 E-TRON Quattro Perf. Black (Elétrico),32000,True,Elétrico,008309-7,"R$ 589.179,00",outubro de 2026
+Audi,Q6 E-TRON Quattro Performance (Elétrico),2025,False,Elétrico,008310-0,"R$ 433.761,00",dezembro de 2026
+Audi,Q6 E-TRON Quattro Performance (Elétrico),2025,False,Elétrico,008310-0,"R$ 436.863,00",novembro de 2026
+Audi,Q6 E-TRON Quattro Performance (Elétrico),2025,False,Elétrico,008310-0,"R$ 452.708,00",outubro de 2026
+Audi,Q6 E-TRON Quattro Performance (Elétrico),32000,True,Elétrico,008310-0,"R$ 546.218,00",dezembro de 2026
+Audi,Q6 E-TRON Quattro Performance (Elétrico),32000,True,Elétrico,008310-0,"R$ 550.125,00",novembro de 2026
+Audi,Q6 E-TRON Quattro Performance (Elétrico),32000,True,Elétrico,008310-0,"R$ 534.528,00",outubro de 2026
+Audi,Q6 E-Tron Quattro S-Line,2026,False,Elétrico,008331-3,"R$ 593.548,00",dezembro de 2026
+Audi,Q6 E-Tron Quattro S-Line,2026,False,Elétrico,008331-3,"R$ 597.793,00",novembro de 2026
+Audi,Q6 E-Tron Quattro S-Line,2026,False,Elétrico,008331-3,"R$ 603.222,00",outubro de 2026
+Audi,Q6 E-Tron Quattro S-Line,32000,True,Elétrico,008331-3,"R$ 704.329,00",dezembro de 2026
+Audi,Q6 E-Tron Quattro S-Line,32000,True,Elétrico,008331-3,"R$ 702.661,00",novembro de 2026
+Audi,Q6 E-Tron Quattro S-Line,32000,True,Elétrico,008331-3,"R$ 702.661,00",outubro de 2026
+Audi,Q6 E-Tron Quattro Sportback Performance Black,2025,False,Elétrico,008324-0,"R$ 490.584,00",dezembro de 2026
+Audi,Q6 E-Tron Quattro Sportback Performance Black,2025,False,Elétrico,008324-0,"R$ 508.378,00",novembro de 2026
+Audi,Q6 E-Tron Quattro Sportback Performance Black,2025,False,Elétrico,008324-0,"R$ 512.995,00",outubro de 2026
+Audi,Q6 E-Tron Quattro Sportback Performance Black,32000,True,Elétrico,008324-0,"R$ 576.765,00",dezembro de 2026
+Audi,Q6 E-Tron Quattro Sportback Performance Black,32000,True,Elétrico,008324-0,"R$ 597.685,00",novembro de 2026
+Audi,Q6 E-Tron Quattro Sportback Performance Black,32000,True,Elétrico,008324-0,"R$ 603.114,00",outubro de 2026
+Audi,Q8 E-TRON Launch Edition (Elétrico),2024,False,Elétrico,008297-0,"R$ 383.923,00",dezembro de 2026
+Audi,Q8 E-TRON Launch Edition (Elétrico),2024,False,Elétrico,008297-0,"R$ 397.848,00",novembro de 2026
+Audi,Q8 E-TRON Launch Edition (Elétrico),2024,False,Elétrico,008297-0,"R$ 401.462,00",outubro de 2026
+Audi,Q8 E-TRON Performance Black (Elétrico),2024,False,Elétrico,008296-1,"R$ 373.212,00",dezembro de 2026
+Audi,Q8 E-TRON Performance Black (Elétrico),2024,False,Elétrico,008296-1,"R$ 386.749,00",novembro de 2026
+Audi,Q8 E-TRON Performance Black (Elétrico),2024,False,Elétrico,008296-1,"R$ 400.777,00",outubro de 2026
+Audi,Q8 E-TRON Sportb. Perf. Black (Elétrico),2024,False,Elétrico,008293-7,"R$ 390.729,00",dezembro de 2026
+Audi,Q8 E-TRON Sportb. Perf. Black (Elétrico),2024,False,Elétrico,008293-7,"R$ 399.848,00",novembro de 2026
+Audi,Q8 E-TRON Sportb. Perf. Black (Elétrico),2024,False,Elétrico,008293-7,"R$ 403.481,00",outubro de 2026
+Audi,Q8 E-TRON Sportb.Launch Edt. (Elétrico),2024,False,Elétrico,008294-5,"R$ 414.283,00",dezembro de 2026
+Audi,Q8 E-TRON Sportb.Launch Edt. (Elétrico),2024,False,Elétrico,008294-5,"R$ 411.244,00",novembro de 2026
+Audi,Q8 E-TRON Sportb.Launch Edt. (Elétrico),2024,False,Elétrico,008294-5,"R$ 426.160,00",outubro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2022,False,Elétrico,008274-0,"R$ 431.014,00",dezembro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2022,False,Elétrico,008274-0,"R$ 428.345,00",novembro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2022,False,Elétrico,008274-0,"R$ 432.775,00",outubro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2023,False,Elétrico,008274-0,"R$ 522.462,00",dezembro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2023,False,Elétrico,008274-0,"R$ 541.412,00",novembro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2023,False,Elétrico,008274-0,"R$ 561.049,00",outubro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2024,False,Elétrico,008274-0,"R$ 925.357,00",dezembro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2024,False,Elétrico,008274-0,"R$ 931.975,00",novembro de 2026
+Audi,RS E-TRON GT Quattro Aut. (Elétrico),2024,False,Elétrico,008274-0,"R$ 940.439,00",outubro de 2026
+Audi,RS E-Tron GT Performance Quattro ,2027,False,Elétrico,008334-8,"R$ 1.197.491,00",dezembro de 2026
+Audi,RS E-Tron GT Performance Quattro ,32000,True,Elétrico,008334-8,"R$ 1.334.996,00",dezembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),2025,False,Elétrico,008325-9,"R$ 592.740,00",dezembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),2025,False,Elétrico,008325-9,"R$ 596.979,00",novembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),2025,False,Elétrico,008325-9,"R$ 602.401,00",outubro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),2026,False,Elétrico,008325-9,"R$ 674.257,00",dezembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),2026,False,Elétrico,008325-9,"R$ 679.079,00",novembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),2026,False,Elétrico,008325-9,"R$ 685.247,00",outubro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),32000,True,Elétrico,008325-9,"R$ 810.740,00",dezembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),32000,True,Elétrico,008325-9,"R$ 810.740,00",novembro de 2026
+Audi,SQ6 Sportback E-Tron Quattro (Elétrico),32000,True,Elétrico,008325-9,"R$ 810.710,00",outubro de 2026
+Audi,SQ8 Sportback E-Tron Quattro (Elétrico),2024,False,Elétrico,008306-2,"R$ 516.261,00",dezembro de 2026
+Audi,SQ8 Sportback E-Tron Quattro (Elétrico),2024,False,Elétrico,008306-2,"R$ 534.986,00",novembro de 2026
+Audi,SQ8 Sportback E-Tron Quattro (Elétrico),2024,False,Elétrico,008306-2,"R$ 554.390,00",outubro de 2026
+BMW,i3 Bev 170cv Aut. (Elétrico),2020,False,Elétrico,009252-5,"R$ 129.980,00",dezembro de 2026
+BMW,i3 Bev 170cv Aut. (Elétrico),2020,False,Elétrico,009252-5,"R$ 129.980,00",novembro de 2026
+BMW,i3 Bev 170cv Aut. (Elétrico),2020,False,Elétrico,009252-5,"R$ 133.917,00",outubro de 2026
+BMW,i3 Bev 170cv Aut. (Elétrico),2021,False,Elétrico,009252-5,"R$ 136.593,00",dezembro de 2026
+BMW,i3 Bev 170cv Aut. (Elétrico),2021,False,Elétrico,009252-5,"R$ 137.280,00",novembro de 2026
+BMW,i3 Bev 170cv Aut. (Elétrico),2021,False,Elétrico,009252-5,"R$ 142.260,00",outubro de 2026
+BMW,i3 Bev Connected 170cv Aut. (Elétrico),2020,False,Elétrico,009253-3,"R$ 135.063,00",dezembro de 2026
+BMW,i3 Bev Connected 170cv Aut. (Elétrico),2020,False,Elétrico,009253-3,"R$ 136.029,00",novembro de 2026
+BMW,i3 Bev Connected 170cv Aut. (Elétrico),2020,False,Elétrico,009253-3,"R$ 137.265,00",outubro de 2026
+BMW,i3 Bev Connected 170cv Aut. (Elétrico),2021,False,Elétrico,009253-3,"R$ 150.346,00",dezembro de 2026
+BMW,i3 Bev Connected 170cv Aut. (Elétrico),2021,False,Elétrico,009253-3,"R$ 154.438,00",novembro de 2026
+BMW,i3 Bev Connected 170cv Aut. (Elétrico),2021,False,Elétrico,009253-3,"R$ 160.040,00",outubro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2020,False,Elétrico,009254-1,"R$ 130.878,00",dezembro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2020,False,Elétrico,009254-1,"R$ 130.940,00",novembro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2020,False,Elétrico,009254-1,"R$ 135.116,00",outubro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2021,False,Elétrico,009254-1,"R$ 140.701,00",dezembro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2021,False,Elétrico,009254-1,"R$ 141.409,00",novembro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2021,False,Elétrico,009254-1,"R$ 142.694,00",outubro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2022,False,Elétrico,009254-1,"R$ 151.136,00",dezembro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2022,False,Elétrico,009254-1,"R$ 148.005,00",novembro de 2026
+BMW,i3 Bev Full 170cv Aut. (Elétrico),2022,False,Elétrico,009254-1,"R$ 150.204,00",outubro de 2026
+BMW,i3 Bev Un. Forever 170cv Aut. (Életrico),2022,False,Elétrico,009295-9,"R$ 173.056,00",dezembro de 2026
+BMW,i3 Bev Un. Forever 170cv Aut. (Életrico),2022,False,Elétrico,009295-9,"R$ 174.501,00",novembro de 2026
+BMW,i3 Bev Un. Forever 170cv Aut. (Életrico),2022,False,Elétrico,009295-9,"R$ 180.831,00",outubro de 2026
+BMW,i3 Rex E Drive 170cv Aut.(Elétrico),2015,False,Elétrico,009196-0,"R$ 98.191,00",dezembro de 2026
+BMW,i3 Rex E Drive 170cv Aut.(Elétrico),2015,False,Elétrico,009196-0,"R$ 101.753,00",novembro de 2026
+BMW,i3 Rex E Drive 170cv Aut.(Elétrico),2015,False,Elétrico,009196-0,"R$ 105.152,00",outubro de 2026
+BMW,i3 Rex E Drive 170cv Aut.(Elétrico),2020,False,Elétrico,009196-0,"R$ 127.893,00",dezembro de 2026
+BMW,i3 Rex E Drive 170cv Aut.(Elétrico),2020,False,Elétrico,009196-0,"R$ 128.808,00",novembro de 2026
+BMW,i3 Rex E Drive 170cv Aut.(Elétrico),2020,False,Elétrico,009196-0,"R$ 129.978,00",outubro de 2026
+BMW,i3 Rex E Drive Connected Aut. (Elétrico),2020,False,Elétrico,009247-9,"R$ 164.335,00",dezembro de 2026
+BMW,i3 Rex E Drive Connected Aut. (Elétrico),2020,False,Elétrico,009247-9,"R$ 165.511,00",novembro de 2026
+BMW,i3 Rex E Drive Connected Aut. (Elétrico),2020,False,Elétrico,009247-9,"R$ 167.015,00",outubro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2015,False,Elétrico,009195-2,"R$ 101.623,00",dezembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2015,False,Elétrico,009195-2,"R$ 105.141,00",novembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2015,False,Elétrico,009195-2,"R$ 108.955,00",outubro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2018,False,Elétrico,009195-2,"R$ 123.465,00",dezembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2018,False,Elétrico,009195-2,"R$ 126.143,00",novembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2018,False,Elétrico,009195-2,"R$ 129.003,00",outubro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2019,False,Elétrico,009195-2,"R$ 126.552,00",dezembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2019,False,Elétrico,009195-2,"R$ 129.297,00",novembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2019,False,Elétrico,009195-2,"R$ 132.229,00",outubro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2020,False,Elétrico,009195-2,"R$ 149.052,00",dezembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2020,False,Elétrico,009195-2,"R$ 154.460,00",novembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2020,False,Elétrico,009195-2,"R$ 154.527,00",outubro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2021,False,Elétrico,009195-2,"R$ 152.779,00",dezembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2021,False,Elétrico,009195-2,"R$ 158.322,00",novembro de 2026
+BMW,i3 Rex E Drive Full 170cv Aut.(Elétrico),2021,False,Elétrico,009195-2,"R$ 158.391,00",outubro de 2026
+BMW,i4 M50 (Elétrico),2023,False,Elétrico,009302-5,"R$ 358.803,00",dezembro de 2026
+BMW,i4 M50 (Elétrico),2023,False,Elétrico,009302-5,"R$ 365.352,00",novembro de 2026
+BMW,i4 M50 (Elétrico),2023,False,Elétrico,009302-5,"R$ 368.671,00",outubro de 2026
+BMW,i4 M50 (Elétrico),2024,False,Elétrico,009302-5,"R$ 390.263,00",dezembro de 2026
+BMW,i4 M50 (Elétrico),2024,False,Elétrico,009302-5,"R$ 390.583,00",novembro de 2026
+BMW,i4 M50 (Elétrico),2024,False,Elétrico,009302-5,"R$ 387.030,00",outubro de 2026
+BMW,i4 M50 (Elétrico),2025,False,Elétrico,009302-5,"R$ 494.048,00",dezembro de 2026
+BMW,i4 M50 (Elétrico),2025,False,Elétrico,009302-5,"R$ 511.967,00",novembro de 2026
+BMW,i4 M50 (Elétrico),2025,False,Elétrico,009302-5,"R$ 530.536,00",outubro de 2026
+BMW,i4 M50 (Elétrico),32000,True,Elétrico,009302-5,"R$ 675.950,00",dezembro de 2026
+BMW,i4 M50 (Elétrico),32000,True,Elétrico,009302-5,"R$ 673.696,00",novembro de 2026
+BMW,i4 M50 (Elétrico),32000,True,Elétrico,009302-5,"R$ 673.246,00",outubro de 2026
+BMW,i4 e-Drive 35 M Sport (Elétrico),2023,False,Elétrico,009306-8,"R$ 284.646,00",dezembro de 2026
+BMW,i4 e-Drive 35 M Sport (Elétrico),2023,False,Elétrico,009306-8,"R$ 288.526,00",novembro de 2026
+BMW,i4 e-Drive 35 M Sport (Elétrico),2023,False,Elétrico,009306-8,"R$ 292.940,00",outubro de 2026
+BMW,i4 e-Drive 35 M Sport (Elétrico),2024,False,Elétrico,009306-8,"R$ 295.926,00",dezembro de 2026
+BMW,i4 e-Drive 35 M Sport (Elétrico),2024,False,Elétrico,009306-8,"R$ 298.527,00",novembro de 2026
+BMW,i4 e-Drive 35 M Sport (Elétrico),2024,False,Elétrico,009306-8,"R$ 309.355,00",outubro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2023,False,Elétrico,009301-7,"R$ 285.911,00",dezembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2023,False,Elétrico,009301-7,"R$ 294.652,00",novembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2023,False,Elétrico,009301-7,"R$ 305.339,00",outubro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2024,False,Elétrico,009301-7,"R$ 338.872,00",dezembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2024,False,Elétrico,009301-7,"R$ 351.163,00",novembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2024,False,Elétrico,009301-7,"R$ 363.900,00",outubro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2025,False,Elétrico,009301-7,"R$ 395.761,00",dezembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2025,False,Elétrico,009301-7,"R$ 410.116,00",novembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),2025,False,Elétrico,009301-7,"R$ 424.991,00",outubro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),32000,True,Elétrico,009301-7,"R$ 580.050,00",dezembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),32000,True,Elétrico,009301-7,"R$ 585.572,00",novembro de 2026
+BMW,i4 e-Drive 40 M Sport (Elétrico),32000,True,Elétrico,009301-7,"R$ 583.983,00",outubro de 2026
+BMW,i5 M60 (Elétrico),2024,False,Elétrico,009317-3,"R$ 489.891,00",dezembro de 2026
+BMW,i5 M60 (Elétrico),2024,False,Elétrico,009317-3,"R$ 473.325,00",novembro de 2026
+BMW,i5 M60 (Elétrico),2024,False,Elétrico,009317-3,"R$ 477.624,00",outubro de 2026
+BMW,i5 M60 (Elétrico),2025,False,Elétrico,009317-3,"R$ 526.350,00",dezembro de 2026
+BMW,i5 M60 (Elétrico),2025,False,Elétrico,009317-3,"R$ 545.441,00",novembro de 2026
+BMW,i5 M60 (Elétrico),2025,False,Elétrico,009317-3,"R$ 550.395,00",outubro de 2026
+BMW,i5 M60 (Elétrico),32000,True,Elétrico,009317-3,"R$ 743.439,00",dezembro de 2026
+BMW,i5 M60 (Elétrico),32000,True,Elétrico,009317-3,"R$ 770.404,00",novembro de 2026
+BMW,i5 M60 (Elétrico),32000,True,Elétrico,009317-3,"R$ 777.402,00",outubro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2024,False,Elétrico,009313-0,"R$ 855.020,00",dezembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2024,False,Elétrico,009313-0,"R$ 852.287,00",novembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2024,False,Elétrico,009313-0,"R$ 851.851,00",outubro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2025,False,Elétrico,009313-0,"R$ 906.100,00",dezembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2025,False,Elétrico,009313-0,"R$ 906.470,00",novembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2025,False,Elétrico,009313-0,"R$ 914.703,00",outubro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2026,False,Elétrico,009313-0,"R$ 1.130.131,00",dezembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2026,False,Elétrico,009313-0,"R$ 1.138.213,00",novembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),2026,False,Elétrico,009313-0,"R$ 1.148.550,00",outubro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),32000,True,Elétrico,009313-0,"R$ 1.371.202,00",dezembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),32000,True,Elétrico,009313-0,"R$ 1.371.660,00",novembro de 2026
+BMW,i7 XDrive 60 M Sport Aut. (Elétrico),32000,True,Elétrico,009313-0,"R$ 1.372.402,00",outubro de 2026
+BMW,iX 1 eDrive20 X-Line Aut. (Elétrico),2024,False,Elétrico,009318-1,"R$ 253.339,00",dezembro de 2026
+BMW,iX 1 eDrive20 X-Line Aut. (Elétrico),2024,False,Elétrico,009318-1,"R$ 262.336,00",novembro de 2026
+BMW,iX 1 eDrive20 X-Line Aut. (Elétrico),2024,False,Elétrico,009318-1,"R$ 263.939,00",outubro de 2026
+BMW,iX 1 eDrive20 X-Line Aut. (Elétrico),2025,False,Elétrico,009318-1,"R$ 271.890,00",dezembro de 2026
+BMW,iX 1 eDrive20 X-Line Aut. (Elétrico),2025,False,Elétrico,009318-1,"R$ 273.835,00",novembro de 2026
+BMW,iX 1 eDrive20 X-Line Aut. (Elétrico),2025,False,Elétrico,009318-1,"R$ 276.322,00",outubro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2024,False,Elétrico,009309-2,"R$ 262.560,00",dezembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2024,False,Elétrico,009309-2,"R$ 271.112,00",novembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2024,False,Elétrico,009309-2,"R$ 270.885,00",outubro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2025,False,Elétrico,009309-2,"R$ 318.816,00",dezembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2025,False,Elétrico,009309-2,"R$ 319.109,00",novembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2025,False,Elétrico,009309-2,"R$ 321.881,00",outubro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2026,False,Elétrico,009309-2,"R$ 338.958,00",dezembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2026,False,Elétrico,009309-2,"R$ 341.492,00",novembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),2026,False,Elétrico,009309-2,"R$ 353.695,00",outubro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),32000,True,Elétrico,009309-2,"R$ 469.436,00",dezembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),32000,True,Elétrico,009309-2,"R$ 472.110,00",novembro de 2026
+BMW,iX 1 xDrive 30 M Sport (Elétrico),32000,True,Elétrico,009309-2,"R$ 468.376,00",outubro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2024,False,Elétrico,009319-0,"R$ 317.549,00",dezembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2024,False,Elétrico,009319-0,"R$ 329.067,00",novembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2024,False,Elétrico,009319-0,"R$ 332.056,00",outubro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2025,False,Elétrico,009319-0,"R$ 339.322,00",dezembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2025,False,Elétrico,009319-0,"R$ 341.478,00",novembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2025,False,Elétrico,009319-0,"R$ 344.379,00",outubro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2026,False,Elétrico,009319-0,"R$ 404.452,00",dezembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2026,False,Elétrico,009319-0,"R$ 407.345,00",novembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2026,False,Elétrico,009319-0,"R$ 411.045,00",outubro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2027,False,Elétrico,009319-0,"R$ 440.764,00",dezembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),2027,False,Elétrico,009319-0,"R$ 440.764,00",novembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),32000,True,Elétrico,009319-0,"R$ 495.241,00",dezembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),32000,True,Elétrico,009319-0,"R$ 495.241,00",novembro de 2026
+BMW,iX 2 xDrive 30 M Sport (Elétrico),32000,True,Elétrico,009319-0,"R$ 497.164,00",outubro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2022,False,Elétrico,009297-5,"R$ 241.724,00",dezembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2022,False,Elétrico,009297-5,"R$ 242.661,00",novembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2022,False,Elétrico,009297-5,"R$ 243.868,00",outubro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2023,False,Elétrico,009297-5,"R$ 252.884,00",dezembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2023,False,Elétrico,009297-5,"R$ 256.392,00",novembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2023,False,Elétrico,009297-5,"R$ 250.377,00",outubro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2024,False,Elétrico,009297-5,"R$ 283.339,00",dezembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2024,False,Elétrico,009297-5,"R$ 293.131,00",novembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2024,False,Elétrico,009297-5,"R$ 302.834,00",outubro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2025,False,Elétrico,009297-5,"R$ 333.754,00",dezembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2025,False,Elétrico,009297-5,"R$ 345.860,00",novembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),2025,False,Elétrico,009297-5,"R$ 358.405,00",outubro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),32000,True,Elétrico,009297-5,"R$ 485.554,00",dezembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),32000,True,Elétrico,009297-5,"R$ 503.167,00",novembro de 2026
+BMW,iX 3 M Sport Aut.(Elétrico),32000,True,Elétrico,009297-5,"R$ 521.418,00",outubro de 2026
+BMW,iX 3 XDrive 50 M Sport,2027,False,Elétrico,009330-0,"R$ 481.737,00",dezembro de 2026
+BMW,iX 3 XDrive 50 M Sport,2027,False,Elétrico,009330-0,"R$ 485.182,00",novembro de 2026
+BMW,iX 3 XDrive 50 M Sport,2027,False,Elétrico,009330-0,"R$ 489.589,00",outubro de 2026
+BMW,iX 3 XDrive 50 M Sport,32000,True,Elétrico,009330-0,"R$ 586.774,00",dezembro de 2026
+BMW,iX 3 XDrive 50 M Sport,32000,True,Elétrico,009330-0,"R$ 587.110,00",novembro de 2026
+BMW,iX 3 XDrive 50 M Sport,32000,True,Elétrico,009330-0,"R$ 582.953,00",outubro de 2026
+BMW,iX M60 (Elétrico),2023,False,Elétrico,009312-2,"R$ 585.406,00",dezembro de 2026
+BMW,iX M60 (Elétrico),2023,False,Elétrico,009312-2,"R$ 606.639,00",novembro de 2026
+BMW,iX M60 (Elétrico),2023,False,Elétrico,009312-2,"R$ 628.642,00",outubro de 2026
+BMW,iX M60 (Elétrico),2024,False,Elétrico,009312-2,"R$ 728.337,00",dezembro de 2026
+BMW,iX M60 (Elétrico),2024,False,Elétrico,009312-2,"R$ 703.708,00",novembro de 2026
+BMW,iX M60 (Elétrico),2024,False,Elétrico,009312-2,"R$ 710.258,00",outubro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2022,False,Elétrico,009293-2,"R$ 300.700,00",dezembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2022,False,Elétrico,009293-2,"R$ 299.442,00",novembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2022,False,Elétrico,009293-2,"R$ 310.303,00",outubro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2023,False,Elétrico,009293-2,"R$ 315.264,00",dezembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2023,False,Elétrico,009293-2,"R$ 311.428,00",novembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2023,False,Elétrico,009293-2,"R$ 321.786,00",outubro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2024,False,Elétrico,009293-2,"R$ 342.310,00",dezembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2024,False,Elétrico,009293-2,"R$ 354.726,00",novembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2024,False,Elétrico,009293-2,"R$ 356.971,00",outubro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2025,False,Elétrico,009293-2,"R$ 438.124,00",dezembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2025,False,Elétrico,009293-2,"R$ 454.015,00",novembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),2025,False,Elétrico,009293-2,"R$ 470.482,00",outubro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),32000,True,Elétrico,009293-2,"R$ 601.443,00",dezembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),32000,True,Elétrico,009293-2,"R$ 616.948,00",novembro de 2026
+BMW,iX XDrive 40 Aut. (Elétrico),32000,True,Elétrico,009293-2,"R$ 630.079,00",outubro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2022,False,Elétrico,009296-7,"R$ 376.343,00",dezembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2022,False,Elétrico,009296-7,"R$ 379.035,00",novembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2022,False,Elétrico,009296-7,"R$ 382.478,00",outubro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2023,False,Elétrico,009296-7,"R$ 409.044,00",dezembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2023,False,Elétrico,009296-7,"R$ 423.880,00",novembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2023,False,Elétrico,009296-7,"R$ 417.121,00",outubro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2024,False,Elétrico,009296-7,"R$ 480.853,00",dezembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2024,False,Elétrico,009296-7,"R$ 477.873,00",novembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2024,False,Elétrico,009296-7,"R$ 495.206,00",outubro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2025,False,Elétrico,009296-7,"R$ 580.591,00",dezembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2025,False,Elétrico,009296-7,"R$ 584.743,00",novembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),2025,False,Elétrico,009296-7,"R$ 590.054,00",outubro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),32000,True,Elétrico,009296-7,"R$ 869.857,00",dezembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),32000,True,Elétrico,009296-7,"R$ 876.078,00",novembro de 2026
+BMW,iX XDrive 50 Sport Aut. (Elétrico),32000,True,Elétrico,009296-7,"R$ 864.110,00",outubro de 2026
+BYD,D1 EV (Elétrico),2022,False,Elétrico,095004-1,"R$ 152.125,00",dezembro de 2026
+BYD,D1 EV (Elétrico),2022,False,Elétrico,095004-1,"R$ 158.130,00",novembro de 2026
+BYD,D1 EV (Elétrico),2022,False,Elétrico,095004-1,"R$ 159.567,00",outubro de 2026
+BYD,D1 EV (Elétrico),2023,False,Elétrico,095004-1,"R$ 159.563,00",dezembro de 2026
+BYD,D1 EV (Elétrico),2023,False,Elétrico,095004-1,"R$ 162.957,00",novembro de 2026
+BYD,D1 EV (Elétrico),2023,False,Elétrico,095004-1,"R$ 164.437,00",outubro de 2026
+BYD,Dolphin EV GS (Elétrico),2024,False,Elétrico,095007-6,"R$ 115.077,00",dezembro de 2026
+BYD,Dolphin EV GS (Elétrico),2024,False,Elétrico,095007-6,"R$ 115.010,00",novembro de 2026
+BYD,Dolphin EV GS (Elétrico),2024,False,Elétrico,095007-6,"R$ 117.564,00",outubro de 2026
+BYD,Dolphin EV GS (Elétrico),2025,False,Elétrico,095007-6,"R$ 118.955,00",dezembro de 2026
+BYD,Dolphin EV GS (Elétrico),2025,False,Elétrico,095007-6,"R$ 118.226,00",novembro de 2026
+BYD,Dolphin EV GS (Elétrico),2025,False,Elétrico,095007-6,"R$ 121.374,00",outubro de 2026
+BYD,Dolphin EV GS (Elétrico),2026,False,Elétrico,095007-6,"R$ 125.997,00",dezembro de 2026
+BYD,Dolphin EV GS (Elétrico),2026,False,Elétrico,095007-6,"R$ 128.690,00",novembro de 2026
+BYD,Dolphin EV GS (Elétrico),2026,False,Elétrico,095007-6,"R$ 129.551,00",outubro de 2026
+BYD,Dolphin EV GS (Elétrico),2027,False,Elétrico,095007-6,"R$ 129.837,00",dezembro de 2026
+BYD,Dolphin EV GS (Elétrico),2027,False,Elétrico,095007-6,"R$ 134.547,00",novembro de 2026
+BYD,Dolphin EV GS (Elétrico),2027,False,Elétrico,095007-6,"R$ 133.010,00",outubro de 2026
+BYD,Dolphin EV GS (Elétrico),32000,True,Elétrico,095007-6,"R$ 147.634,00",dezembro de 2026
+BYD,Dolphin EV GS (Elétrico),32000,True,Elétrico,095007-6,"R$ 149.990,00",novembro de 2026
+BYD,Dolphin EV GS (Elétrico),32000,True,Elétrico,095007-6,"R$ 147.055,00",outubro de 2026
+BYD,Dolphin Mini GL,2025,False,Elétrico,095022-0,"R$ 98.562,00",dezembro de 2026
+BYD,Dolphin Mini GL,2025,False,Elétrico,095022-0,"R$ 102.291,00",novembro de 2026
+BYD,Dolphin Mini GL,2025,False,Elétrico,095022-0,"R$ 103.220,00",outubro de 2026
+BYD,Dolphin Mini GL,2026,False,Elétrico,095022-0,"R$ 104.528,00",dezembro de 2026
+BYD,Dolphin Mini GL,2026,False,Elétrico,095022-0,"R$ 105.054,00",novembro de 2026
+BYD,Dolphin Mini GL,2026,False,Elétrico,095022-0,"R$ 106.009,00",outubro de 2026
+BYD,Dolphin Mini GL,2027,False,Elétrico,095022-0,"R$ 110.020,00",dezembro de 2026
+BYD,Dolphin Mini GL,2027,False,Elétrico,095022-0,"R$ 112.161,00",novembro de 2026
+BYD,Dolphin Mini GL,2027,False,Elétrico,095022-0,"R$ 112.634,00",outubro de 2026
+BYD,Dolphin Mini GL,32000,True,Elétrico,095022-0,"R$ 115.985,00",dezembro de 2026
+BYD,Dolphin Mini GL,32000,True,Elétrico,095022-0,"R$ 119.257,00",novembro de 2026
+BYD,Dolphin Mini GL,32000,True,Elétrico,095022-0,"R$ 119.679,00",outubro de 2026
+BYD,Dolphin Mini GS (Elétrico),2024,False,Elétrico,095010-6,"R$ 97.818,00",dezembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2024,False,Elétrico,095010-6,"R$ 99.985,00",novembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2024,False,Elétrico,095010-6,"R$ 100.189,00",outubro de 2026
+BYD,Dolphin Mini GS (Elétrico),2025,False,Elétrico,095010-6,"R$ 101.757,00",dezembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2025,False,Elétrico,095010-6,"R$ 103.671,00",novembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2025,False,Elétrico,095010-6,"R$ 104.508,00",outubro de 2026
+BYD,Dolphin Mini GS (Elétrico),2026,False,Elétrico,095010-6,"R$ 108.823,00",dezembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2026,False,Elétrico,095010-6,"R$ 109.370,00",novembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2026,False,Elétrico,095010-6,"R$ 109.203,00",outubro de 2026
+BYD,Dolphin Mini GS (Elétrico),2027,False,Elétrico,095010-6,"R$ 113.374,00",dezembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2027,False,Elétrico,095010-6,"R$ 115.975,00",novembro de 2026
+BYD,Dolphin Mini GS (Elétrico),2027,False,Elétrico,095010-6,"R$ 114.281,00",outubro de 2026
+BYD,Dolphin Mini GS (Elétrico),32000,True,Elétrico,095010-6,"R$ 120.722,00",dezembro de 2026
+BYD,Dolphin Mini GS (Elétrico),32000,True,Elétrico,095010-6,"R$ 120.983,00",novembro de 2026
+BYD,Dolphin Mini GS (Elétrico),32000,True,Elétrico,095010-6,"R$ 120.832,00",outubro de 2026
+BYD,Dolphin Plus (Elétrico),2024,False,Elétrico,095009-2,"R$ 129.934,00",dezembro de 2026
+BYD,Dolphin Plus (Elétrico),2024,False,Elétrico,095009-2,"R$ 132.548,00",novembro de 2026
+BYD,Dolphin Plus (Elétrico),2024,False,Elétrico,095009-2,"R$ 134.160,00",outubro de 2026
+BYD,Dolphin Plus (Elétrico),2025,False,Elétrico,095009-2,"R$ 143.418,00",dezembro de 2026
+BYD,Dolphin Plus (Elétrico),2025,False,Elétrico,095009-2,"R$ 145.150,00",novembro de 2026
+BYD,Dolphin Plus (Elétrico),2025,False,Elétrico,095009-2,"R$ 145.131,00",outubro de 2026
+BYD,Dolphin Plus (Elétrico),32000,True,Elétrico,095009-2,"R$ 181.546,00",dezembro de 2026
+BYD,Dolphin Plus (Elétrico),32000,True,Elétrico,095009-2,"R$ 184.800,00",novembro de 2026
+BYD,Dolphin Plus (Elétrico),32000,True,Elétrico,095009-2,"R$ 182.902,00",outubro de 2026
+BYD,Dolphin SE,2027,False,Elétrico,095019-0,"R$ 147.111,00",dezembro de 2026
+BYD,Dolphin SE,2027,False,Elétrico,095019-0,"R$ 155.560,00",novembro de 2026
+BYD,Dolphin SE,2027,False,Elétrico,095019-0,"R$ 150.300,00",outubro de 2026
+BYD,Dolphin SE,32000,True,Elétrico,095019-0,"R$ 173.606,00",dezembro de 2026
+BYD,Dolphin SE,32000,True,Elétrico,095019-0,"R$ 172.417,00",novembro de 2026
+BYD,Dolphin SE,32000,True,Elétrico,095019-0,"R$ 167.900,00",outubro de 2026
+BYD,Han EV  (Elétrico),2022,False,Elétrico,095003-3,"R$ 250.532,00",dezembro de 2026
+BYD,Han EV  (Elétrico),2022,False,Elétrico,095003-3,"R$ 252.324,00",novembro de 2026
+BYD,Han EV  (Elétrico),2022,False,Elétrico,095003-3,"R$ 254.616,00",outubro de 2026
+BYD,Han EV  (Elétrico),2023,False,Elétrico,095003-3,"R$ 263.295,00",dezembro de 2026
+BYD,Han EV  (Elétrico),2023,False,Elétrico,095003-3,"R$ 270.533,00",novembro de 2026
+BYD,Han EV  (Elétrico),2023,False,Elétrico,095003-3,"R$ 276.448,00",outubro de 2026
+BYD,Han EV  (Elétrico),2024,False,Elétrico,095003-3,"R$ 285.100,00",dezembro de 2026
+BYD,Han EV  (Elétrico),2024,False,Elétrico,095003-3,"R$ 295.441,00",novembro de 2026
+BYD,Han EV  (Elétrico),2024,False,Elétrico,095003-3,"R$ 285.451,00",outubro de 2026
+BYD,Han EV  (Elétrico),2025,False,Elétrico,095003-3,"R$ 358.696,00",dezembro de 2026
+BYD,Han EV  (Elétrico),2025,False,Elétrico,095003-3,"R$ 365.227,00",novembro de 2026
+BYD,Han EV  (Elétrico),2025,False,Elétrico,095003-3,"R$ 365.914,00",outubro de 2026
+BYD,Han EV  (Elétrico),32000,True,Elétrico,095003-3,"R$ 561.038,00",dezembro de 2026
+BYD,Han EV  (Elétrico),32000,True,Elétrico,095003-3,"R$ 561.038,00",novembro de 2026
+BYD,Han EV  (Elétrico),32000,True,Elétrico,095003-3,"R$ 551.838,00",outubro de 2026
+BYD,Seal (Elétrico),2024,False,Elétrico,095008-4,"R$ 198.924,00",dezembro de 2026
+BYD,Seal (Elétrico),2024,False,Elétrico,095008-4,"R$ 204.132,00",novembro de 2026
+BYD,Seal (Elétrico),2024,False,Elétrico,095008-4,"R$ 204.101,00",outubro de 2026
+BYD,Seal (Elétrico),2025,False,Elétrico,095008-4,"R$ 215.495,00",dezembro de 2026
+BYD,Seal (Elétrico),2025,False,Elétrico,095008-4,"R$ 220.137,00",novembro de 2026
+BYD,Seal (Elétrico),2025,False,Elétrico,095008-4,"R$ 221.377,00",outubro de 2026
+BYD,Seal (Elétrico),2027,False,Elétrico,095008-4,"R$ 255.365,00",dezembro de 2026
+BYD,Seal (Elétrico),2027,False,Elétrico,095008-4,"R$ 272.372,00",novembro de 2026
+BYD,Seal (Elétrico),2027,False,Elétrico,095008-4,"R$ 271.532,00",outubro de 2026
+BYD,Seal (Elétrico),32000,True,Elétrico,095008-4,"R$ 299.430,00",dezembro de 2026
+BYD,Seal (Elétrico),32000,True,Elétrico,095008-4,"R$ 299.224,00",novembro de 2026
+BYD,Seal (Elétrico),32000,True,Elétrico,095008-4,"R$ 299.673,00",outubro de 2026
+BYD,Sealion 7 AWD (Elétrico),2027,False,Elétrico,095020-3,"R$ 314.254,00",dezembro de 2026
+BYD,Sealion 7 AWD (Elétrico),2027,False,Elétrico,095020-3,"R$ 315.844,00",novembro de 2026
+BYD,Sealion 7 AWD (Elétrico),2027,False,Elétrico,095020-3,"R$ 318.713,00",outubro de 2026
+BYD,Sealion 7 AWD (Elétrico),32000,True,Elétrico,095020-3,"R$ 339.520,00",dezembro de 2026
+BYD,Sealion 7 AWD (Elétrico),32000,True,Elétrico,095020-3,"R$ 339.990,00",novembro de 2026
+BYD,Sealion 7 AWD (Elétrico),32000,True,Elétrico,095020-3,"R$ 339.063,00",outubro de 2026
+BYD,TAN EV AWD (Elétrico),2022,False,Elétrico,095001-7,"R$ 227.793,00",dezembro de 2026
+BYD,TAN EV AWD (Elétrico),2022,False,Elétrico,095001-7,"R$ 236.055,00",novembro de 2026
+BYD,TAN EV AWD (Elétrico),2022,False,Elétrico,095001-7,"R$ 236.214,00",outubro de 2026
+BYD,TAN EV AWD (Elétrico),2023,False,Elétrico,095001-7,"R$ 249.336,00",dezembro de 2026
+BYD,TAN EV AWD (Elétrico),2023,False,Elétrico,095001-7,"R$ 243.140,00",novembro de 2026
+BYD,TAN EV AWD (Elétrico),2023,False,Elétrico,095001-7,"R$ 247.964,00",outubro de 2026
+BYD,TAN EV AWD (Elétrico),2024,False,Elétrico,095001-7,"R$ 290.814,00",dezembro de 2026
+BYD,TAN EV AWD (Elétrico),2024,False,Elétrico,095001-7,"R$ 292.894,00",novembro de 2026
+BYD,TAN EV AWD (Elétrico),2024,False,Elétrico,095001-7,"R$ 295.554,00",outubro de 2026
+BYD,TAN EV AWD (Elétrico),2025,False,Elétrico,095001-7,"R$ 337.265,00",dezembro de 2026
+BYD,TAN EV AWD (Elétrico),2025,False,Elétrico,095001-7,"R$ 349.498,00",novembro de 2026
+BYD,TAN EV AWD (Elétrico),2025,False,Elétrico,095001-7,"R$ 342.490,00",outubro de 2026
+BYD,TAN EV AWD (Elétrico),32000,True,Elétrico,095001-7,"R$ 432.029,00",dezembro de 2026
+BYD,TAN EV AWD (Elétrico),32000,True,Elétrico,095001-7,"R$ 432.700,00",novembro de 2026
+BYD,TAN EV AWD (Elétrico),32000,True,Elétrico,095001-7,"R$ 429.964,00",outubro de 2026
+BYD,Yuan Plus (Elétrico),2023,False,Elétrico,095006-8,"R$ 149.190,00",dezembro de 2026
+BYD,Yuan Plus (Elétrico),2023,False,Elétrico,095006-8,"R$ 152.794,00",novembro de 2026
+BYD,Yuan Plus (Elétrico),2023,False,Elétrico,095006-8,"R$ 149.088,00",outubro de 2026
+BYD,Yuan Plus (Elétrico),2024,False,Elétrico,095006-8,"R$ 156.521,00",dezembro de 2026
+BYD,Yuan Plus (Elétrico),2024,False,Elétrico,095006-8,"R$ 160.053,00",novembro de 2026
+BYD,Yuan Plus (Elétrico),2024,False,Elétrico,095006-8,"R$ 160.910,00",outubro de 2026
+BYD,Yuan Plus (Elétrico),2025,False,Elétrico,095006-8,"R$ 170.166,00",dezembro de 2026
+BYD,Yuan Plus (Elétrico),2025,False,Elétrico,095006-8,"R$ 173.845,00",novembro de 2026
+BYD,Yuan Plus (Elétrico),2025,False,Elétrico,095006-8,"R$ 170.807,00",outubro de 2026
+BYD,Yuan Plus (Elétrico),2026,False,Elétrico,095006-8,"R$ 179.900,00",dezembro de 2026
+BYD,Yuan Plus (Elétrico),2026,False,Elétrico,095006-8,"R$ 180.010,00",novembro de 2026
+BYD,Yuan Plus (Elétrico),2026,False,Elétrico,095006-8,"R$ 182.144,00",outubro de 2026
+BYD,Yuan Plus (Elétrico),2027,False,Elétrico,095006-8,"R$ 189.781,00",dezembro de 2026
+BYD,Yuan Plus (Elétrico),2027,False,Elétrico,095006-8,"R$ 190.004,00",novembro de 2026
+BYD,Yuan Plus (Elétrico),2027,False,Elétrico,095006-8,"R$ 191.730,00",outubro de 2026
+BYD,Yuan Plus (Elétrico),32000,True,Elétrico,095006-8,"R$ 242.572,00",dezembro de 2026
+BYD,Yuan Plus (Elétrico),32000,True,Elétrico,095006-8,"R$ 242.572,00",novembro de 2026
+BYD,Yuan Plus (Elétrico),32000,True,Elétrico,095006-8,"R$ 234.852,00",outubro de 2026
+BYD,Yuan Plus AWD,2027,False,Elétrico,095021-1,"R$ 237.650,00",dezembro de 2026
+BYD,Yuan Plus AWD,2027,False,Elétrico,095021-1,"R$ 237.541,00",novembro de 2026
+BYD,Yuan Plus AWD,2027,False,Elétrico,095021-1,"R$ 239.699,00",outubro de 2026
+BYD,Yuan Plus AWD,32000,True,Elétrico,095021-1,"R$ 268.784,00",dezembro de 2026
+BYD,Yuan Plus AWD,32000,True,Elétrico,095021-1,"R$ 268.826,00",novembro de 2026
+BYD,Yuan Plus AWD,32000,True,Elétrico,095021-1,"R$ 269.214,00",outubro de 2026
+BYD,Yuan Pro (Elétrico),2025,False,Elétrico,095015-7,"R$ 148.010,00",dezembro de 2026
+BYD,Yuan Pro (Elétrico),2025,False,Elétrico,095015-7,"R$ 150.189,00",novembro de 2026
+BYD,Yuan Pro (Elétrico),2025,False,Elétrico,095015-7,"R$ 152.985,00",outubro de 2026
+BYD,Yuan Pro (Elétrico),2026,False,Elétrico,095015-7,"R$ 157.400,00",dezembro de 2026
+BYD,Yuan Pro (Elétrico),2026,False,Elétrico,095015-7,"R$ 159.867,00",novembro de 2026
+BYD,Yuan Pro (Elétrico),2026,False,Elétrico,095015-7,"R$ 162.916,00",outubro de 2026
+BYD,Yuan Pro (Elétrico),2027,False,Elétrico,095015-7,"R$ 164.510,00",dezembro de 2026
+BYD,Yuan Pro (Elétrico),2027,False,Elétrico,095015-7,"R$ 167.572,00",novembro de 2026
+BYD,Yuan Pro (Elétrico),2027,False,Elétrico,095015-7,"R$ 169.094,00",outubro de 2026
+BYD,Yuan Pro (Elétrico),32000,True,Elétrico,095015-7,"R$ 177.413,00",dezembro de 2026
+BYD,Yuan Pro (Elétrico),32000,True,Elétrico,095015-7,"R$ 182.990,00",novembro de 2026
+BYD,Yuan Pro (Elétrico),32000,True,Elétrico,095015-7,"R$ 182.990,00",outubro de 2026
+BYD,eT3  (Elétrico),2022,False,Elétrico,095002-5,"R$ 151.525,00",dezembro de 2026
+BYD,eT3  (Elétrico),2022,False,Elétrico,095002-5,"R$ 156.871,00",novembro de 2026
+BYD,eT3  (Elétrico),2022,False,Elétrico,095002-5,"R$ 158.296,00",outubro de 2026
+BYD,eT3  (Elétrico),2023,False,Elétrico,095002-5,"R$ 158.541,00",dezembro de 2026
+BYD,eT3  (Elétrico),2023,False,Elétrico,095002-5,"R$ 161.754,00",novembro de 2026
+BYD,eT3  (Elétrico),2023,False,Elétrico,095002-5,"R$ 163.224,00",outubro de 2026
+Cadillac,LYRIQ Signature Luxury AWD ,2026,False,Elétrico,041004-7,"R$ 731.131,00",dezembro de 2026
+Cadillac,LYRIQ Signature Luxury AWD ,2026,False,Elétrico,041004-7,"R$ 736.360,00",novembro de 2026
+Cadillac,LYRIQ Signature Luxury AWD ,32000,True,Elétrico,041004-7,"R$ 820.000,00",dezembro de 2026
+Cadillac,LYRIQ Signature Luxury AWD ,32000,True,Elétrico,041004-7,"R$ 820.000,00",novembro de 2026
+Caoa Chery,iCar EQ1 TECH (Elétrico),2022,False,Elétrico,093007-5,"R$ 73.230,00",dezembro de 2026
+Caoa Chery,iCar EQ1 TECH (Elétrico),2022,False,Elétrico,093007-5,"R$ 73.345,00",novembro de 2026
+Caoa Chery,iCar EQ1 TECH (Elétrico),2022,False,Elétrico,093007-5,"R$ 73.515,00",outubro de 2026
+Caoa Chery,iCar EQ1 TECH (Elétrico),2023,False,Elétrico,093007-5,"R$ 76.567,00",dezembro de 2026
+Caoa Chery,iCar EQ1 TECH (Elétrico),2023,False,Elétrico,093007-5,"R$ 76.450,00",novembro de 2026
+Caoa Chery,iCar EQ1 TECH (Elétrico),2023,False,Elétrico,093007-5,"R$ 76.403,00",outubro de 2026
+Citroën,Ë-Jumpy Cargo 136cv (Elétrico),2022,False,Elétrico,011218-6,"R$ 175.379,00",dezembro de 2026
+Citroën,Ë-Jumpy Cargo 136cv (Elétrico),2022,False,Elétrico,011218-6,"R$ 176.634,00",novembro de 2026
+Citroën,Ë-Jumpy Cargo 136cv (Elétrico),2022,False,Elétrico,011218-6,"R$ 178.239,00",outubro de 2026
+Citroën,Ë-Jumpy Cargo 136cv (Elétrico),2023,False,Elétrico,011218-6,"R$ 186.187,00",dezembro de 2026
+Citroën,Ë-Jumpy Cargo 136cv (Elétrico),2023,False,Elétrico,011218-6,"R$ 187.519,00",novembro de 2026
+Citroën,Ë-Jumpy Cargo 136cv (Elétrico),2023,False,Elétrico,011218-6,"R$ 189.222,00",outubro de 2026
+Denza,D9 AWD,2027,False,Elétrico,306004-7,"R$ 684.855,00",dezembro de 2026
+Denza,D9 AWD,2027,False,Elétrico,306004-7,"R$ 689.753,00",novembro de 2026
+Denza,D9 AWD,2027,False,Elétrico,306004-7,"R$ 696.018,00",outubro de 2026
+Denza,D9 AWD,32000,True,Elétrico,306004-7,"R$ 750.000,00",dezembro de 2026
+Denza,D9 AWD,32000,True,Elétrico,306004-7,"R$ 750.000,00",novembro de 2026
+Denza,D9 AWD,32000,True,Elétrico,306004-7,"R$ 750.020,00",outubro de 2026
+Denza,Z9 GT AWD,2027,False,Elétrico,306003-9,"R$ 613.119,00",dezembro de 2026
+Denza,Z9 GT AWD,2027,False,Elétrico,306003-9,"R$ 617.504,00",novembro de 2026
+Denza,Z9 GT AWD,2027,False,Elétrico,306003-9,"R$ 623.113,00",outubro de 2026
+Denza,Z9 GT AWD,32000,True,Elétrico,306003-9,"R$ 670.000,00",dezembro de 2026
+Denza,Z9 GT AWD,32000,True,Elétrico,306003-9,"R$ 676.666,00",novembro de 2026
+Denza,Z9 GT AWD,32000,True,Elétrico,306003-9,"R$ 670.015,00",outubro de 2026
+Fiat,500e ICON (Elétrico),2022,False,Elétrico,001541-5,"R$ 125.008,00",dezembro de 2026
+Fiat,500e ICON (Elétrico),2022,False,Elétrico,001541-5,"R$ 126.520,00",novembro de 2026
+Fiat,500e ICON (Elétrico),2022,False,Elétrico,001541-5,"R$ 129.811,00",outubro de 2026
+Fiat,500e ICON (Elétrico),32000,True,Elétrico,001541-5,"R$ 214.990,00",dezembro de 2026
+Fiat,500e ICON (Elétrico),32000,True,Elétrico,001541-5,"R$ 214.990,00",novembro de 2026
+Fiat,500e ICON (Elétrico),32000,True,Elétrico,001541-5,"R$ 214.990,00",outubro de 2026
+Fiat,E-Scudo (Elétrico),2023,False,Elétrico,001560-1,"R$ 182.616,00",dezembro de 2026
+Fiat,E-Scudo (Elétrico),2023,False,Elétrico,001560-1,"R$ 185.586,00",novembro de 2026
+Fiat,E-Scudo (Elétrico),2023,False,Elétrico,001560-1,"R$ 188.604,00",outubro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2024,False,Elétrico,003514-9,"R$ 391.391,00",dezembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2024,False,Elétrico,003514-9,"R$ 394.190,00",novembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2024,False,Elétrico,003514-9,"R$ 397.770,00",outubro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2025,False,Elétrico,003514-9,"R$ 408.317,00",dezembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2025,False,Elétrico,003514-9,"R$ 411.237,00",novembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2025,False,Elétrico,003514-9,"R$ 414.972,00",outubro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2026,False,Elétrico,003514-9,"R$ 446.969,00",dezembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2026,False,Elétrico,003514-9,"R$ 463.181,00",novembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),2026,False,Elétrico,003514-9,"R$ 467.388,00",outubro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),32000,True,Elétrico,003514-9,"R$ 549.952,00",dezembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),32000,True,Elétrico,003514-9,"R$ 569.900,00",novembro de 2026
+Ford,E-TRANSIT Furgão Longo Teto Alto (Elétrico),32000,True,Elétrico,003514-9,"R$ 544.700,00",outubro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2023,False,Elétrico,003505-0,"R$ 284.964,00",dezembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2023,False,Elétrico,003505-0,"R$ 287.897,00",novembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2023,False,Elétrico,003505-0,"R$ 290.113,00",outubro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2024,False,Elétrico,003505-0,"R$ 359.290,00",dezembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2024,False,Elétrico,003505-0,"R$ 372.322,00",novembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2024,False,Elétrico,003505-0,"R$ 385.826,00",outubro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2025,False,Elétrico,003505-0,"R$ 403.299,00",dezembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2025,False,Elétrico,003505-0,"R$ 406.183,00",novembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),2025,False,Elétrico,003505-0,"R$ 409.872,00",outubro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),32000,True,Elétrico,003505-0,"R$ 449.000,00",dezembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),32000,True,Elétrico,003505-0,"R$ 449.000,00",novembro de 2026
+Ford,Mustang Mach-E GT Performance (Elétrico),32000,True,Elétrico,003505-0,"R$ 449.000,00",outubro de 2026
+GAC,AION ES Plus (Elétrico),2025,False,Elétrico,304002-0,"R$ 138.676,00",dezembro de 2026
+GAC,AION ES Plus (Elétrico),2025,False,Elétrico,304002-0,"R$ 139.668,00",novembro de 2026
+GAC,AION ES Plus (Elétrico),2025,False,Elétrico,304002-0,"R$ 137.195,00",outubro de 2026
+GAC,AION ES Plus (Elétrico),2026,False,Elétrico,304002-0,"R$ 150.224,00",dezembro de 2026
+GAC,AION ES Plus (Elétrico),2026,False,Elétrico,304002-0,"R$ 151.299,00",novembro de 2026
+GAC,AION ES Plus (Elétrico),2026,False,Elétrico,304002-0,"R$ 152.674,00",outubro de 2026
+GAC,AION ES Plus (Elétrico),32000,True,Elétrico,304002-0,"R$ 170.440,00",dezembro de 2026
+GAC,AION ES Plus (Elétrico),32000,True,Elétrico,304002-0,"R$ 169.790,00",novembro de 2026
+GAC,AION ES Plus (Elétrico),32000,True,Elétrico,304002-0,"R$ 168.790,00",outubro de 2026
+GAC,AION UT Elite (Elétrico),2027,False,Elétrico,304012-7,"R$ 140.998,00",dezembro de 2026
+GAC,AION UT Elite (Elétrico),2027,False,Elétrico,304012-7,"R$ 142.007,00",novembro de 2026
+GAC,AION UT Elite (Elétrico),2027,False,Elétrico,304012-7,"R$ 143.297,00",outubro de 2026
+GAC,AION UT Elite (Elétrico),32000,True,Elétrico,304012-7,"R$ 159.990,00",dezembro de 2026
+GAC,AION UT Elite (Elétrico),32000,True,Elétrico,304012-7,"R$ 159.990,00",novembro de 2026
+GAC,AION UT Elite (Elétrico),32000,True,Elétrico,304012-7,"R$ 159.990,00",outubro de 2026
+GWM,Ora 03 ,2026,False,Elétrico,096011-0,"R$ 137.781,00",dezembro de 2026
+GWM,Ora 03 ,2026,False,Elétrico,096011-0,"R$ 141.461,00",novembro de 2026
+GWM,Ora 03 ,2026,False,Elétrico,096011-0,"R$ 142.623,00",outubro de 2026
+GWM,Ora 03 ,2027,False,Elétrico,096011-0,"R$ 147.986,00",dezembro de 2026
+GWM,Ora 03 ,2027,False,Elétrico,096011-0,"R$ 147.732,00",novembro de 2026
+GWM,Ora 03 ,2027,False,Elétrico,096011-0,"R$ 149.074,00",outubro de 2026
+GWM,Ora 03 ,32000,True,Elétrico,096011-0,"R$ 166.339,00",dezembro de 2026
+GWM,Ora 03 ,32000,True,Elétrico,096011-0,"R$ 167.998,00",novembro de 2026
+GWM,Ora 03 ,32000,True,Elétrico,096011-0,"R$ 168.670,00",outubro de 2026
+GWM,Ora 03 GT (Elétrico),2024,False,Elétrico,096007-1,"R$ 137.303,00",dezembro de 2026
+GWM,Ora 03 GT (Elétrico),2024,False,Elétrico,096007-1,"R$ 139.652,00",novembro de 2026
+GWM,Ora 03 GT (Elétrico),2024,False,Elétrico,096007-1,"R$ 140.091,00",outubro de 2026
+GWM,Ora 03 GT (Elétrico),2026,False,Elétrico,096007-1,"R$ 151.020,00",dezembro de 2026
+GWM,Ora 03 GT (Elétrico),2026,False,Elétrico,096007-1,"R$ 153.344,00",novembro de 2026
+GWM,Ora 03 GT (Elétrico),2026,False,Elétrico,096007-1,"R$ 152.272,00",outubro de 2026
+GWM,Ora 03 GT (Elétrico),32000,True,Elétrico,096007-1,"R$ 187.390,00",dezembro de 2026
+GWM,Ora 03 GT (Elétrico),32000,True,Elétrico,096007-1,"R$ 185.580,00",novembro de 2026
+GWM,Ora 03 GT (Elétrico),32000,True,Elétrico,096007-1,"R$ 184.635,00",outubro de 2026
+GWM,Ora 03 Skin (Elétrico),2023,False,Elétrico,096006-3,"R$ 112.999,00",dezembro de 2026
+GWM,Ora 03 Skin (Elétrico),2023,False,Elétrico,096006-3,"R$ 113.808,00",novembro de 2026
+GWM,Ora 03 Skin (Elétrico),2023,False,Elétrico,096006-3,"R$ 114.842,00",outubro de 2026
+GWM,Ora 03 Skin (Elétrico),2024,False,Elétrico,096006-3,"R$ 116.749,00",dezembro de 2026
+GWM,Ora 03 Skin (Elétrico),2024,False,Elétrico,096006-3,"R$ 119.560,00",novembro de 2026
+GWM,Ora 03 Skin (Elétrico),2024,False,Elétrico,096006-3,"R$ 119.992,00",outubro de 2026
+GWM,Ora 03 Skin (Elétrico),2025,False,Elétrico,096006-3,"R$ 125.045,00",dezembro de 2026
+GWM,Ora 03 Skin (Elétrico),2025,False,Elétrico,096006-3,"R$ 129.047,00",novembro de 2026
+GWM,Ora 03 Skin (Elétrico),2025,False,Elétrico,096006-3,"R$ 130.667,00",outubro de 2026
+GWM,Ora 03 Skin (Elétrico),2026,False,Elétrico,096006-3,"R$ 137.541,00",dezembro de 2026
+GWM,Ora 03 Skin (Elétrico),2026,False,Elétrico,096006-3,"R$ 139.635,00",novembro de 2026
+GWM,Ora 03 Skin (Elétrico),2026,False,Elétrico,096006-3,"R$ 140.782,00",outubro de 2026
+GWM,Ora 03 Skin (Elétrico),32000,True,Elétrico,096006-3,"R$ 154.700,00",dezembro de 2026
+GWM,Ora 03 Skin (Elétrico),32000,True,Elétrico,096006-3,"R$ 155.480,00",novembro de 2026
+GWM,Ora 03 Skin (Elétrico),32000,True,Elétrico,096006-3,"R$ 155.169,00",outubro de 2026
+GWM,Ora 05,2027,False,Elétrico,096018-7,"R$ 139.809,00",dezembro de 2026
+GWM,Ora 05,2027,False,Elétrico,096018-7,"R$ 140.809,00",novembro de 2026
+GWM,Ora 05,2027,False,Elétrico,096018-7,"R$ 142.088,00",outubro de 2026
+GWM,Ora 05,32000,True,Elétrico,096018-7,"R$ 165.900,00",dezembro de 2026
+GWM,Ora 05,32000,True,Elétrico,096018-7,"R$ 162.318,00",novembro de 2026
+GWM,Ora 05,32000,True,Elétrico,096018-7,"R$ 163.900,00",outubro de 2026
+Volvo,C40 Pure  (Elétrico),2022,False,Elétrico,029152-8,"R$ 184.805,00",dezembro de 2026
+Volvo,C40 Pure  (Elétrico),2022,False,Elétrico,029152-8,"R$ 185.840,00",novembro de 2026
+Volvo,C40 Pure  (Elétrico),2022,False,Elétrico,029152-8,"R$ 191.355,00",outubro de 2026
+Volvo,C40 Recharge Plus (Elétrico),2024,False,Elétrico,029163-3,"R$ 197.097,00",dezembro de 2026
+Volvo,C40 Recharge Plus (Elétrico),2024,False,Elétrico,029163-3,"R$ 200.638,00",novembro de 2026
+Volvo,C40 Recharge Plus (Elétrico),2024,False,Elétrico,029163-3,"R$ 207.916,00",outubro de 2026
+Volvo,C40 Twin Ultimate (Elétrico),2023,False,Elétrico,029160-9,"R$ 200.527,00",dezembro de 2026
+Volvo,C40 Twin Ultimate (Elétrico),2023,False,Elétrico,029160-9,"R$ 207.800,00",novembro de 2026
+Volvo,C40 Twin Ultimate (Elétrico),2023,False,Elétrico,029160-9,"R$ 206.805,00",outubro de 2026
+Volvo,C40 Twin Ultimate (Elétrico),2024,False,Elétrico,029160-9,"R$ 222.046,00",dezembro de 2026
+Volvo,C40 Twin Ultimate (Elétrico),2024,False,Elétrico,029160-9,"R$ 223.633,00",novembro de 2026
+Volvo,C40 Twin Ultimate (Elétrico),2024,False,Elétrico,029160-9,"R$ 225.227,00",outubro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,2026,False,Elétrico,029178-1,"R$ 349.164,00",dezembro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,2026,False,Elétrico,029178-1,"R$ 351.661,00",novembro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,2026,False,Elétrico,029178-1,"R$ 354.855,00",outubro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,2027,False,Elétrico,029178-1,"R$ 362.478,00",dezembro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,2027,False,Elétrico,029178-1,"R$ 365.070,00",novembro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,2027,False,Elétrico,029178-1,"R$ 368.386,00",outubro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,32000,True,Elétrico,029178-1,"R$ 410.950,00",dezembro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,32000,True,Elétrico,029178-1,"R$ 410.950,00",novembro de 2026
+Volvo,EC40 Black Edition Ultra AWD P8,32000,True,Elétrico,029178-1,"R$ 410.950,00",outubro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2025,False,Elétrico,029174-9,"R$ 247.991,00",dezembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2025,False,Elétrico,029174-9,"R$ 244.435,00",novembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2025,False,Elétrico,029174-9,"R$ 252.195,00",outubro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2026,False,Elétrico,029174-9,"R$ 262.566,00",dezembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2026,False,Elétrico,029174-9,"R$ 264.445,00",novembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2026,False,Elétrico,029174-9,"R$ 271.948,00",outubro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2027,False,Elétrico,029174-9,"R$ 296.729,00",dezembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2027,False,Elétrico,029174-9,"R$ 298.851,00",novembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),2027,False,Elétrico,029174-9,"R$ 301.566,00",outubro de 2026
+Volvo,EC40 Plus P6 (Elétrico),32000,True,Elétrico,029174-9,"R$ 350.950,00",dezembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),32000,True,Elétrico,029174-9,"R$ 350.116,00",novembro de 2026
+Volvo,EC40 Plus P6 (Elétrico),32000,True,Elétrico,029174-9,"R$ 350.116,00",outubro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2025,False,Elétrico,029170-6,"R$ 284.201,00",dezembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2025,False,Elétrico,029170-6,"R$ 294.509,00",novembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2025,False,Elétrico,029170-6,"R$ 297.184,00",outubro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2026,False,Elétrico,029170-6,"R$ 313.042,00",dezembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2026,False,Elétrico,029170-6,"R$ 317.731,00",novembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2026,False,Elétrico,029170-6,"R$ 321.243,00",outubro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2027,False,Elétrico,029170-6,"R$ 359.102,00",dezembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2027,False,Elétrico,029170-6,"R$ 361.670,00",novembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),2027,False,Elétrico,029170-6,"R$ 364.955,00",outubro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),32000,True,Elétrico,029170-6,"R$ 405.950,00",dezembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),32000,True,Elétrico,029170-6,"R$ 405.950,00",novembro de 2026
+Volvo,EC40 Ultra AWD P8 (Elétrico),32000,True,Elétrico,029170-6,"R$ 405.957,00",outubro de 2026
+Volvo,ES 90 Performance Ultra AWD P8,2027,False,Elétrico,029182-0,"R$ 615.717,00",dezembro de 2026
+Volvo,ES 90 Performance Ultra AWD P8,2027,False,Elétrico,029182-0,"R$ 620.120,00",novembro de 2026
+Volvo,ES 90 Performance Ultra AWD P8,2027,False,Elétrico,029182-0,"R$ 629.835,00",outubro de 2026
+Volvo,ES 90 Performance Ultra AWD P8,32000,True,Elétrico,029182-0,"R$ 659.950,00",dezembro de 2026
+Volvo,ES 90 Performance Ultra AWD P8,32000,True,Elétrico,029182-0,"R$ 659.950,00",novembro de 2026
+Volvo,ES 90 Performance Ultra AWD P8,32000,True,Elétrico,029182-0,"R$ 695.951,00",outubro de 2026
+Volvo,EX30 E40 Core (Elétrico),2024,False,Elétrico,029164-1,"R$ 168.873,00",dezembro de 2026
+Volvo,EX30 E40 Core (Elétrico),2024,False,Elétrico,029164-1,"R$ 173.832,00",novembro de 2026
+Volvo,EX30 E40 Core (Elétrico),2024,False,Elétrico,029164-1,"R$ 176.338,00",outubro de 2026
+Volvo,EX30 E40 Core (Elétrico),2025,False,Elétrico,029164-1,"R$ 193.548,00",dezembro de 2026
+Volvo,EX30 E40 Core (Elétrico),2025,False,Elétrico,029164-1,"R$ 194.521,00",novembro de 2026
+Volvo,EX30 E40 Core (Elétrico),2025,False,Elétrico,029164-1,"R$ 201.201,00",outubro de 2026
+Volvo,EX30 E40 Plus,2026,False,Elétrico,029181-1,"R$ 209.229,00",dezembro de 2026
+Volvo,EX30 E40 Plus,2026,False,Elétrico,029181-1,"R$ 211.166,00",novembro de 2026
+Volvo,EX30 E40 Plus,2026,False,Elétrico,029181-1,"R$ 213.084,00",outubro de 2026
+Volvo,EX30 E40 Plus,2027,False,Elétrico,029181-1,"R$ 226.255,00",dezembro de 2026
+Volvo,EX30 E40 Plus,2027,False,Elétrico,029181-1,"R$ 227.873,00",novembro de 2026
+Volvo,EX30 E40 Plus,2027,False,Elétrico,029181-1,"R$ 229.943,00",outubro de 2026
+Volvo,EX30 E40 Plus,32000,True,Elétrico,029181-1,"R$ 249.950,00",dezembro de 2026
+Volvo,EX30 E40 Plus,32000,True,Elétrico,029181-1,"R$ 249.950,00",novembro de 2026
+Volvo,EX30 E40 Plus,32000,True,Elétrico,029181-1,"R$ 249.950,00",outubro de 2026
+Volvo,EX30 E60 Core (Elétrico),2024,False,Elétrico,029165-0,"R$ 169.755,00",dezembro de 2026
+Volvo,EX30 E60 Core (Elétrico),2024,False,Elétrico,029165-0,"R$ 174.740,00",novembro de 2026
+Volvo,EX30 E60 Core (Elétrico),2024,False,Elétrico,029165-0,"R$ 177.260,00",outubro de 2026
+Volvo,EX30 E60 Core (Elétrico),2025,False,Elétrico,029165-0,"R$ 194.543,00",dezembro de 2026
+Volvo,EX30 E60 Core (Elétrico),2025,False,Elétrico,029165-0,"R$ 195.521,00",novembro de 2026
+Volvo,EX30 E60 Core (Elétrico),2025,False,Elétrico,029165-0,"R$ 200.423,00",outubro de 2026
+Volvo,EX30 E60 Cross Country AWD,2026,False,Elétrico,029179-0,"R$ 257.698,00",dezembro de 2026
+Volvo,EX30 E60 Cross Country AWD,2026,False,Elétrico,029179-0,"R$ 256.510,00",novembro de 2026
+Volvo,EX30 E60 Cross Country AWD,2026,False,Elétrico,029179-0,"R$ 265.367,00",outubro de 2026
+Volvo,EX30 E60 Cross Country AWD,32000,True,Elétrico,029179-0,"R$ 321.643,00",dezembro de 2026
+Volvo,EX30 E60 Cross Country AWD,32000,True,Elétrico,029179-0,"R$ 322.040,00",novembro de 2026
+Volvo,EX30 E60 Cross Country AWD,32000,True,Elétrico,029179-0,"R$ 322.622,00",outubro de 2026
+Volvo,EX30 E60 Plus (Elétrico),2024,False,Elétrico,029166-8,"R$ 178.743,00",dezembro de 2026
+Volvo,EX30 E60 Plus (Elétrico),2024,False,Elétrico,029166-8,"R$ 178.524,00",novembro de 2026
+Volvo,EX30 E60 Plus (Elétrico),2024,False,Elétrico,029166-8,"R$ 184.999,00",outubro de 2026
+Volvo,EX30 E60 Plus (Elétrico),2025,False,Elétrico,029166-8,"R$ 214.124,00",dezembro de 2026
+Volvo,EX30 E60 Plus (Elétrico),2025,False,Elétrico,029166-8,"R$ 206.884,00",novembro de 2026
+Volvo,EX30 E60 Plus (Elétrico),2025,False,Elétrico,029166-8,"R$ 208.763,00",outubro de 2026
+Volvo,EX30 E60 Twin Ultra AWD,2026,False,Elétrico,029180-3,"R$ 279.618,00",dezembro de 2026
+Volvo,EX30 E60 Twin Ultra AWD,2026,False,Elétrico,029180-3,"R$ 283.478,00",novembro de 2026
+Volvo,EX30 E60 Twin Ultra AWD,2026,False,Elétrico,029180-3,"R$ 286.053,00",outubro de 2026
+Volvo,EX30 E60 Twin Ultra AWD,32000,True,Elétrico,029180-3,"R$ 313.140,00",dezembro de 2026
+Volvo,EX30 E60 Twin Ultra AWD,32000,True,Elétrico,029180-3,"R$ 319.950,00",novembro de 2026
+Volvo,EX30 E60 Twin Ultra AWD,32000,True,Elétrico,029180-3,"R$ 314.045,00",outubro de 2026
+Volvo,EX30 E60 Ultra (Elétrico),2024,False,Elétrico,029167-6,"R$ 194.509,00",dezembro de 2026
+Volvo,EX30 E60 Ultra (Elétrico),2024,False,Elétrico,029167-6,"R$ 198.593,00",novembro de 2026
+Volvo,EX30 E60 Ultra (Elétrico),2024,False,Elétrico,029167-6,"R$ 201.689,00",outubro de 2026
+Volvo,EX30 E60 Ultra (Elétrico),2025,False,Elétrico,029167-6,"R$ 233.330,00",dezembro de 2026
+Volvo,EX30 E60 Ultra (Elétrico),2025,False,Elétrico,029167-6,"R$ 232.264,00",novembro de 2026
+Volvo,EX30 E60 Ultra (Elétrico),2025,False,Elétrico,029167-6,"R$ 238.482,00",outubro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,2026,False,Elétrico,029177-3,"R$ 298.565,00",dezembro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,2026,False,Elétrico,029177-3,"R$ 300.700,00",novembro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,2026,False,Elétrico,029177-3,"R$ 304.580,00",outubro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,2027,False,Elétrico,029177-3,"R$ 323.880,00",dezembro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,2027,False,Elétrico,029177-3,"R$ 326.196,00",novembro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,2027,False,Elétrico,029177-3,"R$ 329.159,00",outubro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,32000,True,Elétrico,029177-3,"R$ 405.950,00",dezembro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,32000,True,Elétrico,029177-3,"R$ 405.950,00",novembro de 2026
+Volvo,EX40 Black Edition Ultra AWD P8,32000,True,Elétrico,029177-3,"R$ 405.950,00",outubro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2025,False,Elétrico,029175-7,"R$ 245.898,00",dezembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2025,False,Elétrico,029175-7,"R$ 241.307,00",novembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2025,False,Elétrico,029175-7,"R$ 250.060,00",outubro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2026,False,Elétrico,029175-7,"R$ 259.362,00",dezembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2026,False,Elétrico,029175-7,"R$ 257.684,00",novembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2026,False,Elétrico,029175-7,"R$ 264.175,00",outubro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2027,False,Elétrico,029175-7,"R$ 302.961,00",dezembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2027,False,Elétrico,029175-7,"R$ 305.128,00",novembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),2027,False,Elétrico,029175-7,"R$ 307.900,00",outubro de 2026
+Volvo,EX40 Plus P6 (Elétrico),32000,True,Elétrico,029175-7,"R$ 351.950,00",dezembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),32000,True,Elétrico,029175-7,"R$ 351.950,00",novembro de 2026
+Volvo,EX40 Plus P6 (Elétrico),32000,True,Elétrico,029175-7,"R$ 345.950,00",outubro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2025,False,Elétrico,029171-4,"R$ 288.140,00",dezembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2025,False,Elétrico,029171-4,"R$ 290.201,00",novembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2025,False,Elétrico,029171-4,"R$ 300.818,00",outubro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2026,False,Elétrico,029171-4,"R$ 305.501,00",dezembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2026,False,Elétrico,029171-4,"R$ 300.700,00",novembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2026,False,Elétrico,029171-4,"R$ 308.849,00",outubro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2027,False,Elétrico,029171-4,"R$ 336.208,00",dezembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2027,False,Elétrico,029171-4,"R$ 338.613,00",novembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),2027,False,Elétrico,029171-4,"R$ 341.689,00",outubro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),32000,True,Elétrico,029171-4,"R$ 400.950,00",dezembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),32000,True,Elétrico,029171-4,"R$ 400.950,00",novembro de 2026
+Volvo,EX40 Ultra P8 AWD (Elétrico),32000,True,Elétrico,029171-4,"R$ 400.950,00",outubro de 2026
+Volvo,EX90 Twin Ultra AWD (Elétrico),2025,False,Elétrico,029176-5,"R$ 549.314,00",dezembro de 2026
+Volvo,EX90 Twin Ultra AWD (Elétrico),2025,False,Elétrico,029176-5,"R$ 549.171,00",novembro de 2026
+Volvo,EX90 Twin Ultra AWD (Elétrico),2025,False,Elétrico,029176-5,"R$ 557.292,00",outubro de 2026
+Volvo,EX90 Twin Ultra AWD (Elétrico),32000,True,Elétrico,029176-5,"R$ 832.030,00",dezembro de 2026
+Volvo,EX90 Twin Ultra AWD (Elétrico),32000,True,Elétrico,029176-5,"R$ 790.020,00",novembro de 2026
+Volvo,EX90 Twin Ultra AWD (Elétrico),32000,True,Elétrico,029176-5,"R$ 793.945,00",outubro de 2026
+Volvo,XC 40 Pure (Elétrico),2022,False,Elétrico,029147-1,"R$ 169.986,00",dezembro de 2026
+Volvo,XC 40 Pure (Elétrico),2022,False,Elétrico,029147-1,"R$ 171.015,00",novembro de 2026
+Volvo,XC 40 Pure (Elétrico),2022,False,Elétrico,029147-1,"R$ 175.318,00",outubro de 2026
+Volvo,XC 40 Recharge Plus (Elétrico),2023,False,Elétrico,029162-5,"R$ 174.258,00",dezembro de 2026
+Volvo,XC 40 Recharge Plus (Elétrico),2023,False,Elétrico,029162-5,"R$ 178.088,00",novembro de 2026
+Volvo,XC 40 Recharge Plus (Elétrico),2023,False,Elétrico,029162-5,"R$ 183.383,00",outubro de 2026
+Volvo,XC 40 Recharge Plus (Elétrico),2024,False,Elétrico,029162-5,"R$ 197.124,00",dezembro de 2026
+Volvo,XC 40 Recharge Plus (Elétrico),2024,False,Elétrico,029162-5,"R$ 203.169,00",novembro de 2026
+Volvo,XC 40 Recharge Plus (Elétrico),2024,False,Elétrico,029162-5,"R$ 204.752,00",outubro de 2026
+Volvo,XC 40 Twin Ultimate (Elétrico),2023,False,Elétrico,029161-7,"R$ 185.920,00",dezembro de 2026
+Volvo,XC 40 Twin Ultimate (Elétrico),2023,False,Elétrico,029161-7,"R$ 186.951,00",novembro de 2026
+Volvo,XC 40 Twin Ultimate (Elétrico),2023,False,Elétrico,029161-7,"R$ 191.854,00",outubro de 2026
+Volvo,XC 40 Twin Ultimate (Elétrico),2024,False,Elétrico,029161-7,"R$ 235.656,00",dezembro de 2026
+Volvo,XC 40 Twin Ultimate (Elétrico),2024,False,Elétrico,029161-7,"R$ 234.158,00",novembro de 2026
+Volvo,XC 40 Twin Ultimate (Elétrico),2024,False,Elétrico,029161-7,"R$ 226.456,00",outubro de 2026

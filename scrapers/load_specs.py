@@ -3,8 +3,8 @@ Preenche autonomia (Inmetro/PBEV) e bateria das versões a partir de
 database/seeds/specs.csv.
 
 Cada linha do CSV vale para as versões daquele modelo cujo nome contém
-`version_contains` (vazio = todas as versões do modelo). Linhas mais
-específicas ganham das genéricas.
+`version_contains` (vazio = todas as versões do modelo; começando com ^ =
+o nome precisa começar com aquele texto). Linhas mais específicas ganham.
 
 Uso:
     python scrapers/load_specs.py
@@ -18,6 +18,11 @@ import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from load_fipe import DATABASE_URL, ROOT  # noqa: E402
+
+
+def pattern(text: str) -> str:
+    """'GS' -> '%GS%' (contém) e '^E 3p' -> 'E 3p%' (começa com)."""
+    return f"{text[1:]}%" if text.startswith("^") else f"%{text}%"
 
 
 def main() -> None:
@@ -38,7 +43,7 @@ def main() -> None:
                    WHERE v.model_id = m.id AND b.name = %s AND m.name = %s
                      AND v.version_name ILIKE %s""",
                 (r["battery_kwh"] or None, int(r["range_inmetro_km"]), r["source_url"],
-                 r["brand"], r["model"], f'%{r["version_contains"]}%'),
+                 r["brand"], r["model"], pattern(r["version_contains"])),
             )
         cur.execute("SELECT COUNT(*) FILTER (WHERE range_inmetro_km IS NOT NULL), COUNT(*) FROM vehicle_versions")
         com, total = cur.fetchone()

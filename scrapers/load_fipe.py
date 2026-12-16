@@ -8,8 +8,8 @@ Etapas:
      e grava o preço. Rodar duas vezes não duplica nada (usa ON CONFLICT).
 
 Uso:
-    python scrapers/load_fipe.py                       # usa o CSV mais recente de data/raw
-    python scrapers/load_fipe.py data/raw/arquivo.csv
+    python scrapers/load_fipe.py                       # carrega todos os CSVs de data/raw
+    python scrapers/load_fipe.py data/raw/arquivo.csv  # só um arquivo
 
 A conexão vem da variável DATABASE_URL (padrão: o banco do docker-compose).
 """
@@ -33,6 +33,14 @@ DATABASE_URL = os.getenv(
 MESES = {
     "janeiro": 1, "fevereiro": 2, "março": 3, "abril": 4, "maio": 5, "junho": 6,
     "julho": 7, "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12,
+}
+
+
+# Alguns nomes de marca na FIPE são feios para exibir no site.
+BRAND_DISPLAY = {
+    "GM - Chevrolet": "Chevrolet", "VW - VolksWagen": "Volkswagen", "Kia Motors": "Kia",
+    "GEELY": "Geely", "NETA": "Neta", "ZEEKR": "Zeekr", "SERES": "Seres", "MINI": "Mini",
+    "smart": "Smart", "GAC": "GAC", "Caoa Chery": "Caoa Chery",
 }
 
 
@@ -101,7 +109,7 @@ def upsert_id(cur, sql: str, params: tuple) -> int:
     return cur.fetchone()[0]
 
 
-def main(csv_path: Path) -> None:
+def main(csv_paths: list[Path]) -> None:
     catalog = load_catalog()
     sem_catalogo = set()
 
@@ -118,54 +126,56 @@ def main(csv_path: Path) -> None:
                 )
 
         total = 0
-        with open(csv_path, encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                brand_id = upsert_id(
-                    cur,
-                    """INSERT INTO brands (name, slug) VALUES (%s, %s)
-                       ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
-                       RETURNING id""",
-                    (row["brand"], slugify(row["brand"])),
-                )
+        for csv_path in csv_paths:
+            with open(csv_path, encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    brand_id = upsert_id(
+                        cur,
+                        """INSERT INTO brands (name, slug) VALUES (%s, %s)
+                           ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
+                           RETURNING id""",
+                        (BRAND_DISPLAY.get(row["brand"], row["brand"]),
+                         slugify(BRAND_DISPLAY.get(row["brand"], row["brand"]))),
+                    )
 
-                model, category, version = match_model(catalog, row["brand"], row["model_raw"])
-                if category is None:
-                    sem_catalogo.add(f'{row["brand"]}: {row["model_raw"]}')
+                    model, category, version = match_model(catalog, row["brand"], row["model_raw"])
+                    if category is None:
+                        sem_catalogo.add(f'{row["brand"]}: {row["model_raw"]}')
 
-                model_id = upsert_id(
-                    cur,
-                    """INSERT INTO models (brand_id, category_id, name, slug)
-                       VALUES (%s, (SELECT id FROM categories WHERE name = %s), %s, %s)
-                       ON CONFLICT (brand_id, name)
-                       DO UPDATE SET category_id = COALESCE(EXCLUDED.category_id, models.category_id)
-                       RETURNING id""",
-                    (brand_id, category, model, slugify(f'{row["brand"]}-{model}')),
-                )
+                    model_id = upsert_id(
+                        cur,
+                        """INSERT INTO models (brand_id, category_id, name, slug)
+                           VALUES (%s, (SELECT id FROM categories WHERE name = %s), %s, %s)
+                           ON CONFLICT (brand_id, name)
+                           DO UPDATE SET category_id = COALESCE(EXCLUDED.category_id, models.category_id)
+                           RETURNING id""",
+                        (brand_id, category, model, slugify(f'{BRAND_DISPLAY.get(row["brand"], row["brand"])}-{model}')),
+                    )
 
-                model_year = int(row["model_year"])
-                version_id = upsert_id(
-                    cur,
-                    """INSERT INTO vehicle_versions
-                           (model_id, version_name, fipe_code, fipe_name, model_year, is_zero_km)
-                       VALUES (%s, %s, %s, %s, %s, %s)
-                       ON CONFLICT (fipe_code, model_year)
-                       DO UPDATE SET version_name = EXCLUDED.version_name, model_id = EXCLUDED.model_id
-                       RETURNING id""",
-                    (model_id, version, row["fipe_code"], row["model_raw"].strip(),
-                     model_year, model_year == 32000),
-                )
+                    model_year = int(row["model_year"])
+                    version_id = upsert_id(
+                        cur,
+                        """INSERT INTO vehicle_versions
+                               (model_id, version_name, fipe_code, fipe_name, model_year, is_zero_km)
+                           VALUES (%s, %s, %s, %s, %s, %s)
+                           ON CONFLICT (fipe_code, model_year)
+                           DO UPDATE SET version_name = EXCLUDED.version_name, model_id = EXCLUDED.model_id
+                           RETURNING id""",
+                        (model_id, version, row["fipe_code"], row["model_raw"].strip(),
+                         model_year, model_year == 32000),
+                    )
 
-                cur.execute(
-                    """INSERT INTO price_records (version_id, source_type, price_brl, reference_month)
-                       VALUES (%s, 'FIPE', %s, %s)
-                       ON CONFLICT (version_id, source_type, reference_month)
-                       DO UPDATE SET price_brl = EXCLUDED.price_brl, collected_at = NOW()""",
-                    (version_id, parse_price(row["price_raw"]),
-                     parse_reference_month(row["reference_month"])),
-                )
-                total += 1
+                    cur.execute(
+                        """INSERT INTO price_records (version_id, source_type, price_brl, reference_month)
+                           VALUES (%s, 'FIPE', %s, %s)
+                           ON CONFLICT (version_id, source_type, reference_month)
+                           DO UPDATE SET price_brl = EXCLUDED.price_brl, collected_at = NOW()""",
+                        (version_id, parse_price(row["price_raw"]),
+                         parse_reference_month(row["reference_month"])),
+                    )
+                    total += 1
 
-    print(f"{total} preços carregados de {csv_path.name}")
+    print(f"{total} preços carregados de {len(csv_paths)} arquivo(s)")
     if sem_catalogo:
         print("\nModelos sem categoria (adicione em database/seeds/model_catalog.csv):")
         for item in sorted(sem_catalogo):
@@ -174,7 +184,9 @@ def main(csv_path: Path) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        path = Path(sys.argv[1])
+        paths = [Path(p) for p in sys.argv[1:]]
     else:
-        path = max((ROOT / "data/raw").glob("fipe_eletricos_*.csv"))
-    main(path)
+        # Histórico primeiro e meses em ordem: o dado mais novo sempre vence.
+        raw = ROOT / "data/raw"
+        paths = sorted(raw.glob("fipe_historico*.csv")) + sorted(raw.glob("fipe_eletricos_*.csv"))
+    main(paths)

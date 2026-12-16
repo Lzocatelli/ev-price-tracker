@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -26,19 +27,37 @@ import requests
 
 BASE_URL = "https://fipe.parallelum.com.br/api/v2/cars"
 
-# Marcas que vendem elétricos no Brasil (nomes como aparecem na FIPE, em minúsculas).
+# Marcas com elétricos no Brasil (nomes exatamente como na FIPE, em minúsculas).
+# Marcas "nativas" de elétricos/chinesas: varremos todos os modelos.
 EV_BRANDS = {
-    "byd", "gwm", "volvo", "renault", "geely", "bmw", "jac", "caoa chery",
-    "chevrolet", "nissan", "peugeot", "porsche", "audi", "mercedes-benz",
-    "mini", "zeekr", "neta", "tesla", "fiat", "kia", "hyundai", "jaguar",
+    "byd", "gwm", "volvo", "zeekr", "neta", "geely", "denza", "leapmotor", "gac",
+    "seres", "jac", "mg", "omoda", "jaecoo", "mini", "smart", "caoa chery",
 }
+# Marcas tradicionais têm centenas de modelos a combustão. Para economizar
+# requisições, só olhamos os modelos cujo nome sugere que é elétrico.
+LEGACY_EV_BRANDS = {
+    "renault", "bmw", "audi", "mercedes-benz", "porsche", "peugeot", "citroën", "fiat",
+    "nissan", "hyundai", "kia motors", "gm - chevrolet", "vw - volkswagen", "jaguar",
+    "ford", "cadillac", "lexus", "toyota",
+}
+EV_NAME_HINTS = re.compile(
+    r"el[ée]tric|electric|\bev\b|e-tech|\bid\.|\bi[3-7]\b|\bix\d?\b|\beq[abcesv]|e-tron|taycan|"
+    r"leaf|ariya|ioniq|kona e|spark|bolt|equinox ev|blazer ev|captiva ev|500e|e-?208|e-?2008|zoe|"
+    r"megane e|e-?c4|kwid e|niro e|soul e|ev\d|mach-e|lyriq|bz4x|rz\b|i-pace|e-?jumpy|e-?expert",
+    re.IGNORECASE,
+)
 
 ELECTRIC_WORDS = ("elétrico", "eletrico", "electric")
 
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 
-CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
+# Um cache por mês: no mês seguinte a FIPE muda os preços, então começamos do zero.
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache" / date.today().strftime("%Y-%m")
+
+
+def cache_path(path: str) -> Path:
+    return CACHE_DIR / (path.strip("/").replace("/", "_") + ".json")
 
 
 def get_json(session: requests.Session, path: str):
@@ -48,14 +67,14 @@ def get_json(session: requests.Session, path: str):
       rodar de novo não repete as requisições que já deram certo.
     - Tenta de novo em caso de timeout, erro do servidor ou limite (429).
     """
-    cache_file = CACHE_DIR / (path.strip("/").replace("/", "_") + ".json")
+    cache_file = cache_path(path)
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
     url = f"{BASE_URL}{path}"
-    for tentativa in range(5):
+    for tentativa in range(3):
         try:
-            resp = session.get(url, timeout=30)
+            resp = session.get(url, timeout=15)
         except requests.RequestException:
             time.sleep(3 * (tentativa + 1))
             continue
@@ -82,23 +101,34 @@ def collect(todas_marcas: bool = False, marcas: set[str] | None = None) -> list[
         session.headers["X-Subscription-Token"] = token
 
     rows = []
-    alvo = marcas or EV_BRANDS
+    alvo = marcas or (EV_BRANDS | LEGACY_EV_BRANDS)
     brands = get_json(session, "/brands")
     for brand in brands:
-        if not todas_marcas and brand["name"].lower() not in alvo:
+        name = brand["name"].lower()
+        if not todas_marcas and name not in alvo:
             continue
         print(f"Marca: {brand['name']}")
         models = get_json(session, f"/brands/{brand['code']}/models")
+        if name in LEGACY_EV_BRANDS:
+            models = [m for m in models if EV_NAME_HINTS.search(m["name"])]
         for model in models:
-            years = get_json(session, f"/brands/{brand['code']}/models/{model['code']}/years")
+            try:
+                years = get_json(session, f"/brands/{brand['code']}/models/{model['code']}/years")
+            except (RuntimeError, requests.RequestException) as err:
+                print(f"  pulando {model['name']}: {err}")
+                continue
             for year in years:
                 # O nome do ano costuma vir como "2024 Elétrico"; filtramos antes de pedir o preço.
                 if not is_electric(year["name"]):
                     continue
-                info = get_json(
-                    session,
-                    f"/brands/{brand['code']}/models/{model['code']}/years/{year['code']}",
-                )
+                try:
+                    info = get_json(
+                        session,
+                        f"/brands/{brand['code']}/models/{model['code']}/years/{year['code']}",
+                    )
+                except (RuntimeError, requests.RequestException) as err:
+                    print(f"  pulando {model['name']} {year['name']}: {err}")
+                    continue
                 rows.append({
                     "brand": info["brand"],
                     "model_raw": info["model"],
@@ -114,9 +144,25 @@ def collect(todas_marcas: bool = False, marcas: set[str] | None = None) -> list[
     return rows
 
 
+MESES = {
+    "janeiro": 1, "fevereiro": 2, "março": 3, "abril": 4, "maio": 5, "junho": 6,
+    "julho": 7, "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12,
+}
+
+
+def month_key(reference_month: str) -> str:
+    """'dezembro de 2026' -> '2026-12'"""
+    mes, _, ano = reference_month.strip().lower().split()
+    return f"{ano}-{MESES[mes]:02d}"
+
+
 def save_csv(rows: list[dict]) -> Path:
+    """Salva um arquivo por mês de referência: data/raw/fipe_eletricos_2026-12.csv.
+
+    Cada mês vira um arquivo novo no Git, e juntos eles formam o histórico.
+    """
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUTPUT_DIR / f"fipe_eletricos_{date.today().isoformat()}.csv"
+    path = OUTPUT_DIR / f"fipe_eletricos_{month_key(rows[0]['reference_month'])}.csv"
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()

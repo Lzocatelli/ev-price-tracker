@@ -1,0 +1,62 @@
+# Todo mês, coleta os preços FIPE dos elétricos e salva no repositório.
+# Cada mês vira um arquivo novo em data/raw, e o histórico cresce sozinho.
+name: Coleta mensal FIPE
+
+on:
+  schedule:
+    - cron: "0 12 6 * *"     # dia 6 de cada mês, 9h em Brasília (a FIPE sai no começo do mês)
+  workflow_dispatch:          # botão "Run workflow" para rodar na mão
+
+permissions:
+  contents: write             # para poder fazer commit dos CSVs
+
+concurrency:
+  group: coleta-fipe
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r scrapers/requirements.txt
+
+      # Guarda as respostas da API entre tentativas do mesmo mês
+      # (se a coleta cair no meio, a próxima execução continua de onde parou).
+      - name: Mês atual
+        id: mes
+        run: echo "mes=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: fipe-${{ steps.mes.outputs.mes }}-${{ github.run_id }}
+          restore-keys: fipe-${{ steps.mes.outputs.mes }}-
+
+      - name: Coletar preços do mês
+        env:
+          FIPE_TOKEN: ${{ secrets.FIPE_TOKEN }}   # opcional: aumenta o limite da API
+        run: python scrapers/fipe_client.py
+
+      - name: Atualizar histórico
+        env:
+          FIPE_TOKEN: ${{ secrets.FIPE_TOKEN }}
+        run: python scrapers/fipe_history.py --limite-minutos 40
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Coleta FIPE $(date +%Y-%m)"
+            git push
+          fi

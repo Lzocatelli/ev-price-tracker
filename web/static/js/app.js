@@ -26,7 +26,12 @@ async function api(path, params = {}) {
 
 /* Cores fixas por marca, usadas nos gráficos */
 const BRAND_COLORS = { byd: "#39d6ff", volvo: "#d4ff3a", gwm: "#a78bfa" };
-const brandColor = (slug) => BRAND_COLORS[slug] || "#f4f5f7";
+const EXTRA_COLORS = ["#ff8a5b", "#ff5fa2", "#5be3a1", "#ffd24a", "#7aa2ff", "#c792ea", "#4dd0e1", "#f78c6c", "#9ccc65", "#e57373"];
+const brandColor = (slug) => {
+  if (BRAND_COLORS[slug]) return BRAND_COLORS[slug];
+  let h = 0; for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return EXTRA_COLORS[h % EXTRA_COLORS.length];
+};
 
 /* ---------- Bandeja de comparação (salva no navegador) ---------- */
 const Compare = {

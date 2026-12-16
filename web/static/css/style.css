@@ -192,7 +192,7 @@ h3 { font-size: 1.2rem; margin: 0; font-weight: 600; }
 .brand-card dd { margin: .2rem 0 0; font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
 .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; margin-top: 1.2rem; }
 .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
-.chart-wrap { position: relative; height: 420px; }
+.chart-wrap { position: relative; height: 480px; }
 
 /* ============ Faixa de CTA ============ */
 .cta-band { margin: 0 clamp(1rem, 4vw, 3rem) 6rem; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;

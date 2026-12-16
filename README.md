@@ -2,12 +2,23 @@
 
 Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela FIPE como fonte principal.
 
+**Hoje:** 626 versões elétricas de 33 marcas, autonomia oficial do Inmetro (PBEV 2026) em 405 delas, e coleta automática todo mês.
+
 ## Roadmap
 
 - [x] **Passo 1: Coleta da FIPE.** Script Python que consulta a [API FIPE](https://fipe.api.br) e salva só os carros elétricos em CSV.
 - [x] **Passo 2: Banco PostgreSQL.** Tabelas de marcas, modelos, versões e histórico de preços.
 - [x] **Passo 3: API com FastAPI.** Endpoints de listagem, filtros e histórico.
 - [x] **Passo 4: Site.** Vitrine com filtros, marcas frente a frente, comparador, página de modelo, gráficos e imagens.
+
+## Coleta automática (GitHub Actions)
+
+| Workflow | Quando roda | O que faz |
+| --- | --- | --- |
+| [`coleta-mensal.yml`](.github/workflows/coleta-mensal.yml) | Dia 6 de cada mês (ou no botão *Run workflow*) | Coleta a FIPE, atualiza o histórico e faz commit de `data/raw/fipe_eletricos_AAAA-MM.csv` |
+| [`testes.yml`](.github/workflows/testes.yml) | A cada push | Sobe um PostgreSQL, carrega os CSVs e roda o `pytest` |
+
+Cada mês vira um arquivo novo, então o histórico de preços cresce sozinho dentro do Git, e o banco pode ser recriado do zero a qualquer momento com `python scrapers/load_fipe.py`. Se tiver um token da [fipe.api.br](https://fipe.api.br), cadastre como secret `FIPE_TOKEN` no repositório para ter um limite maior de requisições.
 
 ## Rodar no Google Colab (sem instalar nada)
 
@@ -43,7 +54,7 @@ Feito com templates Jinja2 servidos pelo próprio FastAPI, JavaScript puro e [Ch
 
 ### Ficha técnica
 
-A FIPE não informa autonomia nem bateria. Esses dados ficam em `database/seeds/specs.csv`, com o link da fonte em cada linha (tabelas do PBEV/Inmetro publicadas em sites especializados). Versões sem dado aparecem com "—". Para completar, adicione linhas no CSV e rode `python scrapers/load_specs.py`.
+A FIPE não informa autonomia nem bateria. A autonomia vem da [tabela oficial PBEV 2026 do Inmetro](https://www.gov.br/inmetro/pt-br/assuntos/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular) e fica em `database/seeds/specs.csv` (a bateria, só onde a montadora divulga). Versões sem dado aparecem com "—". Para completar, adicione linhas no CSV e rode `python scrapers/load_specs.py`.
 
 ### Imagens
 

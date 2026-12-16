@@ -137,7 +137,10 @@ async function load() {
 load();
 
 /* ---------- Marcas frente a frente ---------- */
-api("/brands/stats").then((stats) => {
+api("/brands/stats").then((all) => {
+  // Com muitas marcas, mostramos as que têm mais versões 0 km (as outras aparecem no gráfico).
+  const stats = [...all].sort((a, b) => b.versions - a.versions).slice(0, 8)
+    .sort((a, b) => Number(a.avg_price) - Number(b.avg_price));
   document.getElementById("brand-cards").innerHTML = stats.map((b) => `
     <article class="brand-card reveal" style="--glow:${brandColor(b.slug)}">
       <p class="eyebrow" style="color:${brandColor(b.slug)}">${b.versions} versões 0 km</p>
@@ -163,7 +166,7 @@ api("/vehicles", { zero_km: true, limit: 500 }).then((rows) => {
     data: {
       datasets: Object.entries(byBrand).map(([slug, d]) => ({
         ...d, backgroundColor: brandColor(slug), borderColor: brandColor(slug),
-        pointRadius: 7, pointHoverRadius: 11,
+        pointRadius: 6, pointHoverRadius: 10,
       })),
     },
     options: {
@@ -174,8 +177,8 @@ api("/vehicles", { zero_km: true, limit: 500 }).then((rows) => {
         y: { title: { display: true, text: "Preço FIPE" }, ticks: { callback: (v) => fmt.brlShort(v) } },
       },
       plugins: {
-        legend: { labels: { usePointStyle: true, boxWidth: 8 } },
-        tooltip: { callbacks: { label: (c) => `${c.raw.name}: ${fmt.brl(c.raw.y)} · ${c.raw.x} km` } },
+        legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 6, padding: 14 } },
+        tooltip: { callbacks: { label: (c) => `${c.dataset.label} ${c.raw.name}: ${fmt.brl(c.raw.y)} · ${c.raw.x} km` } },
       },
     },
   });
