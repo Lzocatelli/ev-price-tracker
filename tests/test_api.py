@@ -65,12 +65,12 @@ def test_model_page_and_html():
 
 def test_press_image_overrides_wikimedia():
     from api.main import PRESS_DIR
-    foto = PRESS_DIR / "byd-seal.jpg"
+    foto = PRESS_DIR / "byd-d1.jpg"
     foto.write_bytes(b"fake")
     try:
-        m = client.get("/api/models/byd-seal").json()
-        assert m["image_url"] == "/static/img/modelos/byd-seal.jpg"
-        rows = client.get("/api/vehicles", params={"q": "Seal", "brand": "byd"}).json()
-        assert any(r["image_url"] == "/static/img/modelos/byd-seal.jpg" for r in rows)
+        m = client.get("/api/models/byd-d1").json()
+        assert m["image_url"] == "/static/img/modelos/byd-d1.jpg"
+        rows = client.get("/api/vehicles", params={"q": "D1", "brand": "byd"}).json()
+        assert any(r["image_url"] == "/static/img/modelos/byd-d1.jpg" for r in rows)
     finally:
         foto.unlink()
