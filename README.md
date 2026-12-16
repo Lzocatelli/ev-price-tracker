@@ -9,6 +9,10 @@ Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela
 - [x] **Passo 3: API com FastAPI.** Endpoints de listagem, filtros e histórico.
 - [x] **Passo 4: Site.** Vitrine com filtros, marcas frente a frente, comparador, página de modelo, gráficos e imagens.
 
+## Rodar no Google Colab (sem instalar nada)
+
+Abra [`notebooks/rodar_no_colab.ipynb`](notebooks/rodar_no_colab.ipynb) no Colab (`Arquivo → Abrir notebook → GitHub`) e rode todas as células. Ele instala o Postgres, carrega os dados e abre o site numa aba.
+
 ## Rodar tudo do zero
 
 ```bash
