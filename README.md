@@ -6,7 +6,7 @@ Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela
 
 - [x] **Passo 1: Coleta da FIPE.** Script Python que consulta a [API FIPE](https://fipe.api.br) e salva só os carros elétricos em CSV.
 - [x] **Passo 2: Banco PostgreSQL.** Tabelas de marcas, modelos, versões e histórico de preços.
-- [ ] **Passo 3: API com FastAPI.** Endpoints de listagem, filtros e histórico.
+- [x] **Passo 3: API com FastAPI.** Endpoints de listagem, filtros e histórico.
 - [ ] **Passo 4: Site.** Tabela comparativa, filtros, gráfico de evolução de preço e imagens dos modelos.
 
 ## Como rodar a coleta
@@ -56,6 +56,43 @@ Ou conecte pelo DBeaver/pgAdmin com usuário `ev`, senha `ev`, banco `ev_prices`
 | `price_records` | Série temporal de preços por fonte e mês |
 
 A FIPE escreve os nomes de um jeito próprio (`XC 40 Twin Ultimate (Elétrico)`). O arquivo `database/seeds/model_catalog.csv` diz qual prefixo corresponde a qual modelo e categoria. Quando aparecer um carro novo, o `load_fipe.py` avisa e é só adicionar uma linha nesse CSV.
+
+### Histórico de preços
+
+```bash
+python scrapers/fipe_history.py      # busca o histórico mensal de cada versão
+```
+
+Usa o endpoint `/history` da API FIPE. Sem token, ela devolve os últimos 3 meses. A cada mês que você rodar a coleta, o histórico cresce.
+
+## API (FastAPI)
+
+```bash
+pip install -r api/requirements.txt
+uvicorn api.main:app --reload
+```
+
+Abra http://localhost:8000/docs para testar tudo pelo navegador (Swagger).
+
+| Endpoint | O que faz |
+| --- | --- |
+| `GET /brands` | Marcas com a quantidade de modelos |
+| `GET /categories` | Categorias em ordem de exibição |
+| `GET /vehicles` | Lista com o preço mais recente. Filtros: `brand`, `category`, `min_price`, `max_price`, `zero_km`, `q`, `order` (`price_asc`, `price_desc`, `name`), `limit` |
+| `GET /vehicles/{id}` | Detalhe da versão, histórico e variação % no período |
+| `GET /vehicles/{id}/history` | Só a série de preços |
+
+Exemplo: SUVs 0 km até R$ 300 mil, do mais barato ao mais caro:
+
+```
+GET /vehicles?category=suv&zero_km=true&max_price=300000
+```
+
+### Testes
+
+```bash
+pytest tests          # precisa do banco rodando e carregado
+```
 
 ## Fonte dos dados
 
