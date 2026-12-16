@@ -14,6 +14,40 @@ class Brand(BaseModel):
     models_count: int
 
 
+class BrandStats(BaseModel):
+    name: str
+    slug: str
+    versions: int
+    min_price: Decimal
+    avg_price: Decimal
+    max_price: Decimal
+    avg_range_km: Decimal | None
+    max_range_km: int | None
+    avg_price_per_km: Decimal | None
+
+
+class Overview(BaseModel):
+    versions: int
+    brands: int
+    models: int
+    cheapest_price: Decimal
+    cheapest_label: str
+    longest_range_km: int | None
+    longest_range_label: str | None
+    reference_month: date
+
+
+class ModelPage(BaseModel):
+    brand: str
+    brand_slug: str
+    model: str
+    slug: str
+    category: str | None
+    image_url: str | None
+    image_credit: str | None
+    versions: list["Vehicle"]
+
+
 class Category(BaseModel):
     id: int
     name: str
@@ -34,7 +68,11 @@ class Vehicle(BaseModel):
     fipe_code: str
     price_brl: Decimal
     reference_month: date
+    battery_kwh: Decimal | None = None
+    range_inmetro_km: int | None = None
+    price_per_km: Decimal | None = None   # R$ por km de autonomia
     image_url: str | None = None
+    image_credit: str | None = None
 
 
 class PricePoint(BaseModel):
@@ -45,5 +83,9 @@ class PricePoint(BaseModel):
 
 class VehicleDetail(Vehicle):
     fipe_name: str
+    specs_source_url: str | None = None
     history: list[PricePoint]
     change_pct_3m: Decimal | None   # variação % desde o mês mais antigo do histórico
+
+
+ModelPage.model_rebuild()

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow reveal">Tabela FIPE · <span id="hero-month">—</span></p>
+    <h1 class="hero-title reveal">Quanto custa<br><em>andar elétrico</em><br>no Brasil.</h1>
+    <p class="hero-sub reveal">Preço, autonomia e custo por quilômetro de cada versão. Lado a lado, sem letra miúda.</p>
+    <div class="hero-ctas reveal">
+      <a href="#explorar" class="btn btn-lg">Explorar carros <span>↓</span></a>
+      <a href="/comparar" class="btn-ghost btn-lg">Abrir comparador</a>
+    </div>
+  </div>
+  <div class="hero-stats reveal" id="hero-stats">
+    <div class="stat"><span class="stat-num" data-count="0" id="st-versions">0</span><span class="stat-label">versões monitoradas</span></div>
+    <div class="stat"><span class="stat-num" id="st-cheapest">—</span><span class="stat-label" id="st-cheapest-label">elétrico 0 km mais barato</span></div>
+    <div class="stat"><span class="stat-num"><span id="st-range">—</span><small>km</small></span><span class="stat-label" id="st-range-label">maior autonomia Inmetro</span></div>
+    <div class="stat"><span class="stat-num" id="st-brands">0</span><span class="stat-label">marcas</span></div>
+  </div>
+</section>
+
+<section class="section" id="explorar">
+  <div class="section-head reveal">
+    <p class="eyebrow">01 · Explorar</p>
+    <h2>Todos os elétricos,<br>do mais barato ao mais caro.</h2>
+  </div>
+
+  <div class="filters reveal" id="filters">
+    <div class="chips" id="cat-chips"><button class="chip is-active" data-cat="">Todas</button></div>
+    <div class="filter-row">
+      <label class="field">
+        <span>Buscar</span>
+        <input type="search" id="f-q" placeholder="Dolphin, EX30…">
+      </label>
+      <label class="field">
+        <span>Marca</span>
+        <select id="f-brand"><option value="">Todas</option></select>
+      </label>
+      <label class="field field-range">
+        <span>Até <b id="f-max-label">R$ 900 mil</b></span>
+        <input type="range" id="f-max" min="100000" max="900000" step="10000" value="900000">
+      </label>
+      <div class="segmented" id="f-zero">
+        <button data-zero="true" class="is-active">0 km</button>
+        <button data-zero="false">Usados</button>
+        <button data-zero="">Todos</button>
+      </div>
+      <label class="field">
+        <span>Ordenar</span>
+        <select id="f-order">
+          <option value="price_asc">Menor preço</option>
+          <option value="range_desc">Maior autonomia</option>
+          <option value="price_per_km">Menor R$ por km</option>
+          <option value="price_desc">Maior preço</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <p class="result-count" id="result-count"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="section section-alt" id="marcas">
+  <div class="section-head reveal">
+    <p class="eyebrow">02 · Marcas frente a frente</p>
+    <h2>Quem entrega mais<br>quilômetro por real.</h2>
+    <p class="section-sub">Médias dos carros 0 km de cada marca. Cada ponto do gráfico é uma versão: quanto mais para a direita e para baixo, melhor o negócio.</p>
+  </div>
+  <div class="brand-cards" id="brand-cards"></div>
+  <div class="chart-card reveal">
+    <div class="chart-head">
+      <h3>Preço × autonomia</h3>
+      <span class="muted">0 km · autonomia Inmetro</span>
+    </div>
+    <div class="chart-wrap"><canvas id="scatter"></canvas></div>
+  </div>
+</section>
+
+<section class="cta-band reveal">
+  <div>
+    <h2>Em dúvida entre dois?</h2>
+    <p>Marque até 3 carros e veja tudo lado a lado, com o histórico de preço.</p>
+  </div>
+  <a href="/comparar" class="btn btn-lg">Comparar agora <span>→</span></a>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='js/home.js') }}"></script>{% endblock %}

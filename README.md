@@ -7,7 +7,43 @@ Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela
 - [x] **Passo 1: Coleta da FIPE.** Script Python que consulta a [API FIPE](https://fipe.api.br) e salva só os carros elétricos em CSV.
 - [x] **Passo 2: Banco PostgreSQL.** Tabelas de marcas, modelos, versões e histórico de preços.
 - [x] **Passo 3: API com FastAPI.** Endpoints de listagem, filtros e histórico.
-- [ ] **Passo 4: Site.** Tabela comparativa, filtros, gráfico de evolução de preço e imagens dos modelos.
+- [x] **Passo 4: Site.** Vitrine com filtros, marcas frente a frente, comparador, página de modelo, gráficos e imagens.
+
+## Rodar tudo do zero
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r scrapers/requirements.txt -r api/requirements.txt
+docker compose up -d                                  # Postgres
+
+python scrapers/fipe_client.py        # 1. coleta preços FIPE (CSV)
+python scrapers/load_fipe.py          # 2. carrega no banco
+python scrapers/fipe_history.py       # 3. histórico mensal
+python scrapers/load_specs.py         # 4. autonomia e bateria
+python scrapers/fetch_images.py       # 5. fotos e logos (Wikimedia)
+
+uvicorn api.main:app --reload         # site em http://localhost:8000
+```
+
+## O site
+
+| Página | O que tem |
+| --- | --- |
+| `/` | Hero animado, vitrine com filtros (categoria, marca, preço, 0 km/usado, ordenação por preço, autonomia ou R$/km), marcas frente a frente e gráfico preço × autonomia |
+| `/comparar` | Até 3 versões lado a lado, destacando o melhor valor de cada linha, com histórico de preço |
+| `/modelo/{slug}` | Foto grande, todas as versões na FIPE e gráfico de evolução de preço |
+
+Feito com templates Jinja2 servidos pelo próprio FastAPI, JavaScript puro e [Chart.js](https://www.chartjs.org/). Fontes Clash Display e Satoshi do [Fontshare](https://www.fontshare.com/). Referências visuais: MotionSites (hero cinematográfico), CTA Gallery (botões e tabela de comparação), Footer Design (rodapé) e 60fps (microinterações).
+
+**Custo por km** = preço FIPE ÷ autonomia Inmetro. Mostra quanto você paga por cada km de autonomia.
+
+### Ficha técnica
+
+A FIPE não informa autonomia nem bateria. Esses dados ficam em `database/seeds/specs.csv`, com o link da fonte em cada linha (tabelas do PBEV/Inmetro publicadas em sites especializados). Versões sem dado aparecem com "—". Para completar, adicione linhas no CSV e rode `python scrapers/load_specs.py`.
+
+### Imagens
+
+`scrapers/fetch_images.py` usa a página de cada modelo na Wikipédia (mapeada em `database/seeds/wikipedia_pages.csv`) e grava a foto principal com autor e licença. As requisições são sequenciais, com User-Agent identificado e respeitando o `Retry-After` da Wikimedia.
 
 ## Como rodar a coleta
 

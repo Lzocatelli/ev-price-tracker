@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Volt · Preços de carros elétricos no Brasil{% endblock %}</title>
+  <meta name="description" content="Compare preço FIPE, autonomia e custo por km dos carros elétricos vendidos no Brasil.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body class="page-{{ page }}">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="/" class="logo">volt<span>.</span></a>
+    <nav class="nav-links">
+      <a href="/#explorar">Explorar</a>
+      <a href="/#marcas">Marcas</a>
+      <a href="/comparar">Comparar</a>
+    </nav>
+    <a href="/comparar" class="nav-compare" data-compare-count>Comparar <b>0</b></a>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <!-- Bandeja de comparação (aparece quando você marca carros) -->
+  <aside class="tray" id="tray" aria-live="polite">
+    <div class="tray-items" id="tray-items"></div>
+    <div class="tray-actions">
+      <button class="btn-ghost" id="tray-clear" type="button">Limpar</button>
+      <a class="btn" href="/comparar" id="tray-go">Comparar <span>→</span></a>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-cta">
+        <p class="eyebrow">Projeto aberto</p>
+        <h2>Dados públicos,<br>decisão melhor.</h2>
+        <a class="btn" href="https://github.com/Lzocatelli/ev-price-tracker" target="_blank" rel="noopener">Ver código no GitHub <span>↗</span></a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Navegar</h4>
+          <a href="/#explorar">Explorar carros</a>
+          <a href="/#marcas">Marcas frente a frente</a>
+          <a href="/comparar">Comparador</a>
+          <a href="/docs">API (Swagger)</a>
+        </div>
+        <div>
+          <h4>Fontes</h4>
+          <a href="https://veiculos.fipe.org.br/" target="_blank" rel="noopener">Tabela FIPE</a>
+          <a href="https://fipe.api.br" target="_blank" rel="noopener">API FIPE (fipe.api.br)</a>
+          <a href="https://www.gov.br/inmetro/pt-br/assuntos/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem" target="_blank" rel="noopener">Inmetro · PBEV</a>
+          <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
+        </div>
+        <div>
+          <h4>Sobre</h4>
+          <p>Preços são médias da Tabela FIPE, não ofertas de loja. Autonomia segundo o Inmetro (PBEV), quando disponível.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">volt<span>.</span></div>
+    <div class="footer-bottom">
+      <span>Feito por <a href="https://github.com/Lzocatelli" target="_blank" rel="noopener">Lzocatelli</a> · Python, SQL e FastAPI</span>
+      <span id="ref-month"></span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', path='vendor/chart.umd.min.js') }}"></script>
+  <script src="{{ url_for('static', path='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -8,18 +8,18 @@ client = TestClient(app)
 
 
 def test_health():
-    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/api/health").json() == {"status": "ok"}
 
 
 def test_brands_and_categories():
-    brands = client.get("/brands").json()
+    brands = client.get("/api/brands").json()
     assert any(b["slug"] == "byd" for b in brands)
-    cats = client.get("/categories").json()
+    cats = client.get("/api/categories").json()
     assert [c["slug"] for c in cats][:2] == ["subcompacto", "hatch"]
 
 
 def test_filters():
-    rows = client.get("/vehicles", params={"category": "suv", "max_price": 300000, "zero_km": True}).json()
+    rows = client.get("/api/vehicles", params={"category": "suv", "max_price": 300000, "zero_km": True}).json()
     assert rows, "esperava ao menos um SUV 0 km até R$ 300 mil"
     for r in rows:
         assert r["category"] == "SUV" and r["is_zero_km"] and float(r["price_brl"]) <= 300000
@@ -28,16 +28,36 @@ def test_filters():
 
 
 def test_vehicle_detail_and_history():
-    first = client.get("/vehicles", params={"limit": 1}).json()[0]
-    detail = client.get(f"/vehicles/{first['version_id']}").json()
+    first = client.get("/api/vehicles", params={"limit": 1}).json()[0]
+    detail = client.get(f"/api/vehicles/{first['version_id']}").json()
     assert detail["history"], "histórico vazio"
     months = [h["reference_month"] for h in detail["history"]]
     assert months == sorted(months)
 
 
 def test_not_found():
-    assert client.get("/vehicles/999999").status_code == 404
+    assert client.get("/api/vehicles/999999").status_code == 404
 
 
 def test_invalid_order_is_rejected():
-    assert client.get("/vehicles", params={"order": "drop table"}).status_code == 422
+    assert client.get("/api/vehicles", params={"order": "drop table"}).status_code == 422
+
+
+def test_overview_and_brand_stats():
+    o = client.get("/api/overview").json()
+    assert o["versions"] > 0 and o["cheapest_price"]
+    stats = client.get("/api/brands/stats").json()
+    assert {s["slug"] for s in stats} >= {"byd"}
+
+
+def test_order_by_range():
+    rows = client.get("/api/vehicles", params={"order": "range_desc", "zero_km": True}).json()
+    ranges = [r["range_inmetro_km"] for r in rows if r["range_inmetro_km"]]
+    assert ranges == sorted(ranges, reverse=True)
+
+
+def test_model_page_and_html():
+    assert client.get("/api/models/byd-dolphin-mini").json()["model"] == "Dolphin Mini"
+    for path in ["/", "/comparar", "/modelo/byd-dolphin-mini"]:
+        r = client.get(path)
+        assert r.status_code == 200 and "volt" in r.text

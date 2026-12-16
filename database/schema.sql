@@ -40,6 +40,11 @@ CREATE TABLE IF NOT EXISTS vehicle_versions (
     UNIQUE (fipe_code, model_year)
 );
 
+-- Ficha técnica (a FIPE não traz). Preenchida por database/seeds/specs.csv.
+ALTER TABLE vehicle_versions ADD COLUMN IF NOT EXISTS battery_kwh      NUMERIC(6,2);
+ALTER TABLE vehicle_versions ADD COLUMN IF NOT EXISTS range_inmetro_km INT;
+ALTER TABLE vehicle_versions ADD COLUMN IF NOT EXISTS specs_source_url TEXT;
+
 -- Série temporal de preços. Hoje só FIPE; depois MSRP das montadoras e anúncios.
 CREATE TABLE IF NOT EXISTS price_records (
     id              BIGSERIAL PRIMARY KEY,

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Comparar · Volt{% endblock %}
+{% block content %}
+<section class="section page-top">
+  <div class="section-head">
+    <p class="eyebrow">Comparador</p>
+    <h2>Lado a lado.</h2>
+    <p class="section-sub">Escolha até 3 versões. O melhor valor de cada linha ganha destaque.</p>
+  </div>
+
+  <div class="picker" id="picker">
+    <label class="field">
+      <span>Adicionar carro</span>
+      <input type="search" id="pick-q" placeholder="Digite um modelo…" autocomplete="off">
+    </label>
+    <ul class="picker-results" id="pick-results"></ul>
+  </div>
+
+  <div class="compare" id="compare"></div>
+
+  <div class="chart-card" id="history-card" hidden>
+    <div class="chart-head">
+      <h3>Histórico de preço FIPE</h3>
+      <span class="muted">mês a mês</span>
+    </div>
+    <div class="chart-wrap"><canvas id="history"></canvas></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='js/compare.js') }}"></script>{% endblock %}
