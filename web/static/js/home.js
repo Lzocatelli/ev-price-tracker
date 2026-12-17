@@ -112,7 +112,7 @@ function card(v, i) {
   const pct = v.range_inmetro_km ? Math.min(100, (v.range_inmetro_km / maxRange) * 100) : 0;
   return `
   <article class="card" style="animation-delay:${Math.min(i, 12) * 40}ms">
-    <a href="/modelo/${v.model_slug}" class="card-media">
+    <a href="${page(`/modelo/${v.model_slug}`)}" class="card-media">
       ${carImage(v)}
       <span class="badge ${v.is_zero_km ? "badge-new" : ""}">${fmt.year(v)}</span>
     </a>
@@ -128,7 +128,7 @@ function card(v, i) {
       </div>
       <div class="card-actions">
         ${compareButton(v)}
-        <a class="card-link" href="/modelo/${v.model_slug}">Ver modelo →</a>
+        <a class="card-link" href="${page(`/modelo/${v.model_slug}`)}">Ver modelo →</a>
       </div>
     </div>
   </article>`;

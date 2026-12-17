@@ -62,6 +62,7 @@ class Vehicle(BaseModel):
     model: str
     model_slug: str
     category: str | None
+    category_slug: str | None = None
     version: str
     model_year: int | None   # None quando é 0 km
     is_zero_km: bool

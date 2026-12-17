@@ -19,7 +19,7 @@ async function render(items) {
   const card = document.getElementById("history-card");
   if (!items.length) {
     box.style.setProperty("--cols", 1);
-    box.innerHTML = `<div class="compare-empty">Nada para comparar ainda.<br>Busque um carro acima ou marque <b>Comparar</b> nos cards da <a href="/#explorar" style="color:var(--accent)">página inicial</a>.</div>`;
+    box.innerHTML = `<div class="compare-empty">Nada para comparar ainda.<br>Busque um carro acima ou marque <b>Comparar</b> nos cards da <a href="${page("/#explorar")}" style="color:var(--accent)">página inicial</a>.</div>`;
     card.hidden = true;
     return;
   }
@@ -30,7 +30,7 @@ async function render(items) {
 
   let html = '<div class="row-label"></div>' + valid.map((v) => `
     <div class="col-head">
-      <a class="card-media" href="/modelo/${v.model_slug}">${carImage(v)}</a>
+      <a class="card-media" href="${page(`/modelo/${v.model_slug}`)}">${carImage(v)}</a>
       <div class="inner">
         <div class="card-brand">${brandMark(v.brand_slug, v.brand)}${v.brand}</div>
         <h3 class="card-title">${v.model}</h3>

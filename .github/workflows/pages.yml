@@ -1,0 +1,71 @@
+# Publica o site no GitHub Pages: sobe um PostgreSQL, carrega os CSVs do
+# repositório, gera HTML + JSON com scripts/build_static_site.py e publica.
+# Roda a cada push na main, depois da coleta mensal e no botão "Run workflow".
+name: Site no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Coleta mensal FIPE"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ev
+          POSTGRES_PASSWORD: ev
+          POSTGRES_DB: ev_prices
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ev" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ev:ev@localhost:5432/ev_prices
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # depois da coleta, pega o commit novo com os preços do mês
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r scrapers/requirements.txt -r api/requirements.txt
+      - name: Carregar dados
+        run: |
+          python scrapers/load_fipe.py
+          python scrapers/load_specs.py
+      - name: Fotos da Wikimedia (se falhar, o site sai com as fotos oficiais)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scrapers/fetch_images.py
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Gerar site estático
+        run: python scripts/build_static_site.py --out _site --base "${{ steps.pages.outputs.base_path }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
