@@ -325,3 +325,52 @@ h3 { font-size: 1.2rem; margin: 0; font-weight: 600; }
 .marquee-item img { opacity: .7; transition: opacity .25s; }
 .marquee-item:hover { color: var(--text); border-color: var(--line-2); background: rgba(255,255,255,.06); transform: translateY(-2px); }
 .marquee-item:hover img { opacity: 1; }
+
+/* ============ Celular ============ */
+@media (max-width: 720px) {
+  /* Menu: no celular cabem Explorar e Marcas ao lado do botão Comparar */
+  .nav { padding-inline: 1rem; }
+  .nav-links { display: flex; gap: 1rem; font-size: .88rem; }
+  .nav-links a[href*="comparar"] { display: none; }
+  .nav-compare { padding: .4rem .75rem; font-size: .85rem; }
+
+  /* Filtros: deixam de grudar no topo (ocupavam a tela toda) e ficam em grade */
+  .filters { position: static; backdrop-filter: none; background: transparent; padding-top: 0; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem 1rem; padding: 0 1rem; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .filter-row .field:first-child, .field-range, .segmented { grid-column: 1 / -1; }
+  .field input[type=search], .field select { min-width: 0; width: 100%; font-size: 16px; } /* 16px evita o zoom do iPhone */
+  .field-range input { width: 100%; }
+  .segmented { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+  /* Cards e gráficos */
+  .grid { grid-template-columns: 1fr; }
+  .chart-wrap { height: 340px; }
+  .chart-card { padding: 1.2rem; }
+
+  /* Bandeja de comparação: só os botões, de ponta a ponta */
+  .tray { left: .75rem; right: .75rem; bottom: .75rem; max-width: none; transform: translateY(160%); justify-content: flex-end; padding: .45rem; }
+  .tray.is-open { transform: translateY(0); }
+  .tray-items { display: none; }
+  .tray-actions { flex: 1; }
+  .tray-actions .btn, .tray-actions .btn-ghost { flex: 1; justify-content: center; }
+  body:has(.tray.is-open) .footer { padding-bottom: 5.5rem; }
+
+  /* Comparador: coluna de rótulos mais estreita, carros com mais espaço */
+  .compare { grid-template-columns: 92px repeat(var(--cols, 3), minmax(150px, 1fr)); }
+  .compare > div { padding: .75rem; min-height: 50px; }
+  .compare .row-label { font-size: .68rem; letter-spacing: .05em; position: sticky; left: 0; z-index: 1; }
+  .compare .col-head { padding: 0 0 .75rem; }
+  .compare .col-head .inner { padding: 0 .75rem; }
+  .compare .col-head .remove { margin: 0 .75rem; }
+  .compare .val { font-size: 1rem; flex-wrap: wrap; gap: .3rem; }
+
+  /* Tabela de versões: mais compacta, rola para o lado */
+  .table { font-size: .88rem; }
+  .table th, .table td { padding: .75rem .7rem; white-space: nowrap; }
+
+  .model-hero { min-height: 60svh; padding-bottom: 2rem; }
+  .footer-word { margin-top: 2.5rem; }
+}
