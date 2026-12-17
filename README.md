@@ -17,8 +17,24 @@ Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela
 | --- | --- | --- |
 | [`coleta-mensal.yml`](.github/workflows/coleta-mensal.yml) | Dia 6 de cada mês (ou no botão *Run workflow*) | Coleta a FIPE, atualiza o histórico e faz commit de `data/raw/fipe_eletricos_AAAA-MM.csv` |
 | [`testes.yml`](.github/workflows/testes.yml) | A cada push | Sobe um PostgreSQL, carrega os CSVs e roda o `pytest` |
+| [`pages.yml`](.github/workflows/pages.yml) | A cada push na `main` e depois da coleta mensal | Gera a versão estática do site e publica no GitHub Pages |
 
 Cada mês vira um arquivo novo, então o histórico de preços cresce sozinho dentro do Git, e o banco pode ser recriado do zero a qualquer momento com `python scrapers/load_fipe.py`. Se tiver um token da [fipe.api.br](https://fipe.api.br), cadastre como secret `FIPE_TOKEN` no repositório para ter um limite maior de requisições.
+
+## Site no ar (GitHub Pages)
+
+O site também existe em versão estática, sem servidor: **https://lzocatelli.github.io/ev-price-tracker/**
+
+O GitHub Pages só serve arquivos, então o [`scripts/build_static_site.py`](scripts/build_static_site.py) roda as consultas da API uma vez, salva as respostas em JSON (`api/vehicles.json`, `api/models/<slug>.json`...) e gera as páginas com os mesmos templates. No navegador, o `app.js` percebe que está no modo estático e aplica os filtros e ordenações da vitrine em JavaScript, com as mesmas regras do SQL. O workflow `pages.yml` refaz tudo a cada push na `main` e depois da coleta mensal.
+
+Para ativar (uma vez só): **Settings → Pages → Build and deployment → Source: GitHub Actions**. Em repositório privado, o Pages exige plano pago do GitHub; no plano grátis, o repositório precisa ser público.
+
+Para ver a versão estática no seu computador (com o banco carregado):
+
+```bash
+python scripts/build_static_site.py
+python -m http.server -d _site 8001     # http://localhost:8001
+```
 
 ## Rodar no Google Colab (sem instalar nada)
 

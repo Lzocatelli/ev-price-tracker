@@ -7,20 +7,20 @@
   <meta name="description" content="Compare preço FIPE, autonomia e custo por km dos carros elétricos vendidos no Brasil.">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="{{ url("/static/css/style.css") }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
 <body class="page-{{ page }}">
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
-    <a href="/" class="logo">volt<span>.</span></a>
+    <a href="{{ url("/") }}" class="logo">volt<span>.</span></a>
     <nav class="nav-links">
-      <a href="/#explorar">Explorar</a>
-      <a href="/#marcas">Marcas</a>
-      <a href="/comparar">Comparar</a>
+      <a href="{{ url("/#explorar") }}">Explorar</a>
+      <a href="{{ url("/#marcas") }}">Marcas</a>
+      <a href="{{ url("/comparar") }}">Comparar</a>
     </nav>
-    <a href="/comparar" class="nav-compare" data-compare-count>Comparar <b>0</b></a>
+    <a href="{{ url("/comparar") }}" class="nav-compare" data-compare-count>Comparar <b>0</b></a>
   </header>
 
   <main>{% block content %}{% endblock %}</main>
@@ -30,7 +30,7 @@
     <div class="tray-items" id="tray-items"></div>
     <div class="tray-actions">
       <button class="btn-ghost" id="tray-clear" type="button">Limpar</button>
-      <a class="btn" href="/comparar" id="tray-go">Comparar <span>→</span></a>
+      <a class="btn" href="{{ url("/comparar") }}" id="tray-go">Comparar <span>→</span></a>
     </div>
   </aside>
 
@@ -44,10 +44,10 @@
       <div class="footer-cols">
         <div>
           <h4>Navegar</h4>
-          <a href="/#explorar">Explorar carros</a>
-          <a href="/#marcas">Marcas frente a frente</a>
-          <a href="/comparar">Comparador</a>
-          <a href="/docs">API (Swagger)</a>
+          <a href="{{ url("/#explorar") }}">Explorar carros</a>
+          <a href="{{ url("/#marcas") }}">Marcas frente a frente</a>
+          <a href="{{ url("/comparar") }}">Comparador</a>
+          {% if not static_site %}<a href="{{ url("/docs") }}">API (Swagger)</a>{% endif %}
         </div>
         <div>
           <h4>Fontes</h4>
@@ -69,8 +69,9 @@
     </div>
   </footer>
 
-  <script src="/static/vendor/chart.umd.min.js"></script>
-  <script src="/static/js/app.js"></script>
+  <script>window.SITE = {{ {"base": base, "static": static_site} | tojson }};</script>
+  <script src="{{ url("/static/vendor/chart.umd.min.js") }}"></script>
+  <script src="{{ url("/static/js/app.js") }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

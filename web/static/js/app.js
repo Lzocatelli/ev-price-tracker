@@ -17,11 +17,56 @@ const fmt = {
   year: (v) => (v.is_zero_km ? "0 km" : v.model_year),
 };
 
-async function api(path, params = {}) {
-  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null));
-  const res = await fetch(`/api${path}${qs.toString() ? `?${qs}` : ""}`);
-  if (!res.ok) throw new Error(`${res.status} em ${path}`);
+/* SITE vem do base.html. No GitHub Pages (static = true) não há servidor:
+   os dados estão em arquivos JSON gerados por scripts/build_static_site.py. */
+const SITE = window.SITE || { base: "", static: false };
+const page = (path) => `${SITE.base}${path}${SITE.static && path !== "/" && !path.includes("#") ? "/" : ""}`;
+
+async function getJSON(url, label) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} em ${label}`);
   return res.json();
+}
+
+async function api(path, params = {}) {
+  if (SITE.static) return staticApi(path, params);
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null));
+  return getJSON(`/api${path}${qs.toString() ? `?${qs}` : ""}`, path);
+}
+
+/* ---------- Versão estática da API (mesmos filtros e ordenações do api/main.py) ---------- */
+let allVehicles;
+const nullsLast = (a, b) => (a == null) - (b == null);
+const ORDERS = {
+  price_asc: (a, b) => a.price_brl - b.price_brl,
+  price_desc: (a, b) => b.price_brl - a.price_brl,
+  range_desc: (a, b) => nullsLast(a.range_inmetro_km, b.range_inmetro_km)
+    || (b.range_inmetro_km ?? 0) - (a.range_inmetro_km ?? 0) || a.price_brl - b.price_brl,
+  price_per_km: (a, b) => nullsLast(a.price_per_km, b.price_per_km) || (a.price_per_km ?? 0) - (b.price_per_km ?? 0),
+  name: (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model)
+    || a.version.localeCompare(b.version) || (a.model_year ?? 0) - (b.model_year ?? 0),
+};
+
+async function staticApi(path, p) {
+  const file = (name) => getJSON(`${SITE.base}/api/${name}.json`, path);
+  if (path !== "/vehicles") return file(path.slice(1));   // /vehicles/123 -> api/vehicles/123.json
+
+  allVehicles ??= file("vehicles").then((rows) => rows.map((r) => ({
+    ...r, price_brl: Number(r.price_brl), price_per_km: r.price_per_km == null ? null : Number(r.price_per_km),
+  })));
+  const has = (v) => v !== "" && v != null;
+  const q = (p.q || "").toLowerCase();
+  const zero = has(p.zero_km) ? String(p.zero_km) === "true" : null;
+  return (await allVehicles)
+    .filter((v) => (!p.brand || v.brand_slug === p.brand)
+      && (!p.category || v.category_slug === p.category)
+      && (!has(p.min_price) || v.price_brl >= Number(p.min_price))
+      && (!has(p.max_price) || v.price_brl <= Number(p.max_price))
+      && (!has(p.min_range) || (v.range_inmetro_km ?? -1) >= Number(p.min_range))
+      && (zero == null || v.is_zero_km === zero)
+      && (!q || [v.model, v.version, v.brand].some((s) => s.toLowerCase().includes(q))))
+    .sort(ORDERS[p.order || "price_asc"])
+    .slice(0, Number(p.limit) || 100);
 }
 
 /* Cores fixas por marca, usadas nos gráficos */

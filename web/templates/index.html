@@ -9,7 +9,7 @@
     <p class="hero-sub reveal">Preço, autonomia e custo por quilômetro de cada versão. Lado a lado, sem letra miúda.</p>
     <div class="hero-ctas reveal">
       <a href="#explorar" class="btn btn-lg">Explorar carros <span>↓</span></a>
-      <a href="/comparar" class="btn-ghost btn-lg">Abrir comparador</a>
+      <a href="{{ url("/comparar") }}" class="btn-ghost btn-lg">Abrir comparador</a>
     </div>
   </div>
   <div class="hero-stats reveal" id="hero-stats">
@@ -86,7 +86,7 @@
     <h2>Em dúvida entre dois?</h2>
     <p>Marque até 3 carros e veja tudo lado a lado, com o histórico de preço.</p>
   </div>
-  <a href="/comparar" class="btn btn-lg">Comparar agora <span>→</span></a>
+  <a href="{{ url("/comparar") }}" class="btn btn-lg">Comparar agora <span>→</span></a>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/static/js/home.js"></script>{% endblock %}
+{% block scripts %}<script src="{{ url("/static/js/home.js") }}"></script>{% endblock %}

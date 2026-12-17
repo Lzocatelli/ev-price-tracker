@@ -66,6 +66,9 @@ def apply_press_images(rows: list[dict]) -> list[dict]:
 
 app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
+# Links das páginas passam por url(): aqui o site roda na raiz, e o
+# scripts/build_static_site.py troca por uma versão com o prefixo do GitHub Pages.
+templates.env.globals.update(base="", static_site=False, url=lambda path: path)
 api = APIRouter(prefix="/api")
 
 # Base usada pelas listagens: o preço FIPE mais recente de cada versão,
