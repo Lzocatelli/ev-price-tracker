@@ -186,9 +186,9 @@ def list_vehicles(
     max_price: float | None = Query(None, ge=0),
     min_range: int | None = Query(None, ge=0, description="autonomia mínima (km)"),
     zero_km: bool | None = Query(None, description="true = só 0 km, false = só usados"),
-    q: str | None = Query(None, description="busca por modelo ou versão"),
+    q: str | None = Query(None, description="busca por marca, modelo ou versão"),
     order: Literal["price_asc", "price_desc", "range_desc", "price_per_km", "name"] = "price_asc",
-    limit: int = Query(100, ge=1, le=500),
+    limit: int = Query(100, ge=1, le=1000),
     conn: psycopg.Connection = Depends(get_conn),
 ):
     # Filtros montados com parâmetros (%s), nunca colando texto do usuário no SQL.
@@ -205,8 +205,10 @@ def list_vehicles(
         filters.append("range_inmetro_km >= %s"); params.append(min_range)
     if zero_km is not None:
         filters.append("is_zero_km = %s"); params.append(zero_km)
-    if q:
-        filters.append("(model ILIKE %s OR version ILIKE %s OR brand ILIKE %s)"); params += [f"%{q}%"] * 3
+    # Cada palavra precisa aparecer em algum lugar: "byd dolphin" acha marca + modelo.
+    # O slug entra na conta porque não tem acento: "citroen" acha "Citroën".
+    for word in (q or "").split():
+        filters.append("CONCAT_WS(' ', brand, model, version, model_slug) ILIKE %s"); params.append(f"%{word}%")
 
     where = f"WHERE {' AND '.join(filters)}" if filters else ""
     sql = f"SELECT * FROM ({LATEST_PRICES_SQL}) t {where} ORDER BY {ORDER_OPTIONS[order]} LIMIT %s"

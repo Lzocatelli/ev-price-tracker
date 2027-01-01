@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Comparar · Volt{% endblock %}
 {% block content %}
-<section class="section page-top">
+<section class="section page-top page-compare-section">
   <div class="section-head">
     <p class="eyebrow">Comparador</p>
     <h2>Lado a lado.</h2>
@@ -11,9 +11,10 @@
   <div class="picker" id="picker">
     <label class="field">
       <span>Adicionar carro</span>
-      <input type="search" id="pick-q" placeholder="Digite um modelo…" autocomplete="off">
+      <input type="search" id="pick-q" placeholder="Marca ou modelo: byd dolphin…" autocomplete="off"
+             role="combobox" aria-expanded="false" aria-controls="pick-results">
     </label>
-    <ul class="picker-results" id="pick-results"></ul>
+    <ul class="picker-results" id="pick-results" role="listbox" aria-label="Carros encontrados"></ul>
   </div>
 
   <div class="compare" id="compare"></div>
@@ -23,7 +24,7 @@
       <h3>Histórico de preço FIPE</h3>
       <span class="muted">mês a mês</span>
     </div>
-    <div class="chart-wrap"><canvas id="history"></canvas></div>
+    <div class="chart-wrap chart-wrap-sm"><canvas id="history" role="img" aria-label="Histórico de preço FIPE dos carros comparados"></canvas></div>
   </div>
 </section>
 {% endblock %}

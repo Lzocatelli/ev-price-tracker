@@ -60,13 +60,17 @@ uvicorn api.main:app --reload         # site em http://localhost:8000
 
 | Página | O que tem |
 | --- | --- |
-| `/` | Hero animado, vitrine com filtros (categoria, marca, preço, 0 km/usado, ordenação por preço, autonomia ou R$/km), marcas frente a frente e gráfico preço × autonomia |
+| `/` | Hero animado, a **estrada** (rolar a página dirige, e cada carro para no km em que a bateria acaba), vitrine com filtros salvos na URL, marcas frente a frente e gráfico preço × autonomia |
 | `/comparar` | Até 3 versões lado a lado, destacando o melhor valor de cada linha, com histórico de preço |
-| `/modelo/{slug}` | Foto grande, todas as versões na FIPE e gráfico de evolução de preço |
+| `/modelo/{slug}` | Foto grande com preço, autonomia e custo por km, todas as versões na FIPE, evolução de preço e modelos parecidos |
+
+Em qualquer página, `/` ou `Ctrl+K` abre a busca por marca e modelo.
 
 Feito com templates Jinja2 servidos pelo próprio FastAPI, JavaScript puro e [Chart.js](https://www.chartjs.org/). Fontes Clash Display e Satoshi do [Fontshare](https://www.fontshare.com/). Referências visuais: MotionSites (hero cinematográfico), CTA Gallery (botões e tabela de comparação), Footer Design (rodapé) e 60fps (microinterações).
 
 **Custo por km** = preço FIPE ÷ autonomia Inmetro. Mostra quanto você paga por cada km de autonomia.
+
+**Fronteira eficiente:** a estrada e a linha verde do gráfico mostram os carros em que nenhum outro é mais barato *e* vai mais longe (função `efficientFrontier` em `web/static/js/app.js`). O cálculo sai dos dados do mês, então se atualiza sozinho.
 
 ### Ficha técnica
 

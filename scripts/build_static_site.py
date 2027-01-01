@@ -68,7 +68,7 @@ def build(out: Path, base: str) -> None:
     for path in ("/overview", "/brands", "/brands/stats", "/categories"):
         write_json(out, path.lstrip("/"), get(path), base)
 
-    # Todas as versões de uma vez (a API limita a 500 por chamada; aqui não há limite).
+    # Todas as versões de uma vez (a API limita a 1000 por chamada; aqui não há limite).
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
         rows = conn.execute(f"SELECT * FROM ({main.LATEST_PRICES_SQL}) t ORDER BY price_brl").fetchall()
     adapter = TypeAdapter(list[Vehicle])

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Volt · Preços de carros elétricos no Brasil{% endblock %}</title>
+  <meta name="theme-color" content="#07080b">
   <meta name="description" content="Compare preço FIPE, autonomia e custo por km dos carros elétricos vendidos no Brasil.">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
@@ -11,26 +12,43 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
 <body class="page-{{ page }}">
+  <a href="#conteudo" class="skip">Pular para o conteúdo</a>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
-    <a href="{{ url("/") }}" class="logo">volt<span>.</span></a>
-    <nav class="nav-links">
+    <a href="{{ url("/") }}" class="logo" aria-label="Volt, página inicial">volt<span>.</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="{{ url("/#estrada") }}">Autonomia</a>
       <a href="{{ url("/#explorar") }}">Explorar</a>
       <a href="{{ url("/#marcas") }}">Marcas</a>
-      <a href="{{ url("/comparar") }}">Comparar</a>
     </nav>
-    <a href="{{ url("/comparar") }}" class="nav-compare" data-compare-count>Comparar <b>0</b></a>
+    <div class="nav-tools">
+      <button class="nav-search" type="button" data-finder aria-haspopup="dialog" aria-label="Buscar carro ou página">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg>
+        <span>Buscar carro</span><kbd>/</kbd>
+      </button>
+      <a href="{{ url("/comparar") }}" class="nav-compare" data-compare-count {% if page == "compare" %}aria-current="page"{% endif %}>Comparar <b>0</b></a>
+    </div>
   </header>
 
-  <main>{% block content %}{% endblock %}</main>
+  <dialog class="finder" id="finder" aria-label="Buscar carro ou página">
+    <div class="finder-box">
+      <input type="search" id="finder-q" placeholder="Marca ou modelo…" autocomplete="off" autofocus
+             role="combobox" aria-expanded="false" aria-controls="finder-list" aria-label="Buscar">
+      <ul id="finder-list" role="listbox" aria-label="Resultados"></ul>
+      <form method="dialog"><span>↑ ↓ para escolher, Enter para abrir</span><button>Fechar</button></form>
+    </div>
+  </dialog>
+
+  <main id="conteudo" tabindex="-1">{% block content %}{% endblock %}</main>
 
   <!-- Bandeja de comparação (aparece quando você marca carros) -->
-  <aside class="tray" id="tray" aria-live="polite">
+  <div class="toast" id="toast" role="status"></div>
+  <aside class="tray" id="tray" aria-label="Carros escolhidos para comparar">
     <div class="tray-items" id="tray-items"></div>
     <div class="tray-actions">
       <button class="btn-ghost" id="tray-clear" type="button">Limpar</button>
-      <a class="btn" href="{{ url("/comparar") }}" id="tray-go">Comparar <span>→</span></a>
+      <a class="btn" href="{{ url("/comparar") }}" id="tray-go">Comparar <i id="tray-count"></i> <span>→</span></a>
     </div>
   </aside>
 
@@ -44,6 +62,7 @@
       <div class="footer-cols">
         <div>
           <h4>Navegar</h4>
+          <a href="{{ url("/#estrada") }}">Autonomia na estrada</a>
           <a href="{{ url("/#explorar") }}">Explorar carros</a>
           <a href="{{ url("/#marcas") }}">Marcas frente a frente</a>
           <a href="{{ url("/comparar") }}">Comparador</a>
@@ -66,6 +85,7 @@
     <div class="footer-bottom">
       <span>Feito por <a href="https://github.com/Lzocatelli" target="_blank" rel="noopener">Lzocatelli</a> · Python, SQL e FastAPI</span>
       <span id="ref-month"></span>
+      <a href="#conteudo">Voltar ao topo ↑</a>
     </div>
   </footer>
 
