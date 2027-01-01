@@ -33,8 +33,8 @@ Adicione uma linha em `database/seeds/press_images.csv` dizendo de onde veio a f
 
 1. Procure o carro em <https://commons.wikimedia.org> e confira se é a geração certa.
 2. Adicione uma linha em `database/seeds/commons_photos.csv` com o slug e o nome do arquivo. Use a coluna `note` quando a foto for de uma versão vendida com outro nome ou com outro motor.
-3. Rode `python scrapers/fetch_commons_photos.py` ou, no GitHub, Actions → **Fotos** → *Run workflow*.
+3. Rode `python scrapers/commons_links.py`.
 
-O script baixa em 1280 px, converte para `.webp` e anota autor, licença e link em `press_images.csv`. Para trocar uma foto, apague o `.webp` antigo antes de rodar.
+O script só preenche o link, o autor e a licença, sem baixar a imagem. Para trocar uma foto, mude o `commons_file` e apague o `image_url` da linha antes de rodar.
 
 Use fotos liberadas para uso editorial e cite a fonte. Prefira imagens horizontais, de pelo menos 1600 px de largura.

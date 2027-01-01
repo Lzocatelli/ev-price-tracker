@@ -83,7 +83,7 @@
     el("road-stops").innerHTML = picked.map((v) => `
       <li class="road-stop" style="--km:${v.range_inmetro_km}">
         <a href="${page(`/modelo/${v.model_slug}`)}">
-          <span class="road-photo">${v.image_url ? `<img src="${v.image_url}" alt="" loading="lazy">` : `<span class="road-noimg">${v.model}</span>`}</span>
+          <span class="road-photo">${v.image_url ? `<img src="${v.image_url}" alt="" loading="lazy" data-model="${v.model}" data-fallback="road-noimg">` : `<span class="road-noimg">${v.model}</span>`}</span>
           <span class="road-name">${brandMark(v.brand_slug, v.brand)}${v.brand} ${v.model}</span>
           <span class="road-facts"><b>${fmt.brl(v.price_brl)}</b><span>${v.range_inmetro_km} km</span></span>
           <span class="road-battery"><i></i></span>

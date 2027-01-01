@@ -192,9 +192,20 @@ if (window.Chart) {
   Chart.defaults.plugins.tooltip.cornerRadius = 10;
 }
 
+// Foto de fora (Wikimedia) que não abriu: mostra o nome do carro no lugar da imagem quebrada.
+// O evento "error" não sobe pela página, por isso o "true" (fase de captura).
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.model) return;
+  const span = document.createElement("span");
+  span.className = img.dataset.fallback;
+  span.textContent = img.dataset.model;
+  img.replaceWith(span);
+}, true);
+
 function carImage(v, cls = "") {
   return v.image_url
-    ? `<img class="${cls}" src="${v.image_url}" alt="${v.brand} ${v.model}" loading="lazy">`
+    ? `<img class="${cls}" src="${v.image_url}" alt="${v.brand} ${v.model}" loading="lazy" data-model="${v.model}" data-fallback="placeholder">`
     : `<span class="placeholder">${v.model}</span>`;
 }
 

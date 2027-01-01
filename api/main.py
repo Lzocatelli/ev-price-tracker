@@ -32,6 +32,7 @@ app = FastAPI(
 PRESS_DIR = WEB_DIR / "static" / "img" / "modelos"
 PRESS_EXTS = (".webp", ".jpg", ".jpeg", ".png")
 CREDITS_CSV = WEB_DIR.parent / "database" / "seeds" / "press_images.csv"
+COMMONS_CSV = WEB_DIR.parent / "database" / "seeds" / "commons_photos.csv"
 
 
 LOGO_DIR = WEB_DIR / "static" / "img" / "marcas"
@@ -42,29 +43,38 @@ def brand_logo(slug: str) -> str | None:
     return f"/static/img/marcas/{slug}.svg" if (LOGO_DIR / f"{slug}.svg").exists() else None
 
 
-def press_credits() -> dict[str, dict]:
-    """Lê os créditos das fotos guardadas no repositório (slug -> linha do CSV)."""
-    if not CREDITS_CSV.exists():
+def read_by_slug(path: Path) -> dict[str, dict]:
+    """Lê um CSV de fotos (slug -> linha)."""
+    if not path.exists():
         return {}
-    with open(CREDITS_CSV, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         return {r["model_slug"]: r for r in csv.DictReader(f) if r.get("model_slug")}
 
 
-def with_press_image(row: dict, credits: dict[str, dict]) -> dict:
-    """Se existir foto em web/static/img/modelos/<slug>.*, ela vence a da Wikimedia."""
+def with_press_image(row: dict, credits: dict[str, dict], links: dict[str, dict]) -> dict:
+    """Escolhe a foto do modelo, nesta ordem:
+    1. arquivo em web/static/img/modelos/<slug>.*
+    2. link escolhido a dedo em commons_photos.csv
+    3. foto principal da Wikipédia, que já vem do banco
+    """
     for ext in PRESS_EXTS:
         if (PRESS_DIR / f"{row['model_slug']}{ext}").exists():
             row["image_url"] = f"/static/img/modelos/{row['model_slug']}{ext}"
             credit = credits.get(row["model_slug"], {})
             row["image_credit"] = credit.get("credit") or "Divulgação"
             row["image_source_url"] = credit.get("source_url") or None
-            break
+            return row
+    link = links.get(row["model_slug"], {})
+    if link.get("image_url"):
+        row["image_url"] = link["image_url"]
+        row["image_credit"] = link["credit"]
+        row["image_source_url"] = link["source_url"]
     return row
 
 
 def apply_press_images(rows: list[dict]) -> list[dict]:
-    credits = press_credits()
-    return [with_press_image(r, credits) for r in rows]
+    credits, links = read_by_slug(CREDITS_CSV), read_by_slug(COMMONS_CSV)
+    return [with_press_image(r, credits, links) for r in rows]
 
 
 app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")

@@ -17,7 +17,6 @@ Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela
 | --- | --- | --- |
 | [`coleta-mensal.yml`](.github/workflows/coleta-mensal.yml) | Dia 6 de cada mês (ou no botão *Run workflow*) | Coleta a FIPE, atualiza o histórico e faz commit de `data/raw/fipe_eletricos_AAAA-MM.csv` |
 | [`testes.yml`](.github/workflows/testes.yml) | A cada push | Sobe um PostgreSQL, carrega os CSVs e roda o `pytest` |
-| [`fotos.yml`](.github/workflows/fotos.yml) | No botão *Run workflow* | Baixa da Wikimedia Commons as fotos de `commons_photos.csv` que ainda faltam e faz commit com autor e licença |
 | [`pages.yml`](.github/workflows/pages.yml) | A cada push na `main` e depois da coleta mensal | Gera a versão estática do site e publica no GitHub Pages |
 
 Cada mês vira um arquivo novo, então o histórico de preços cresce sozinho dentro do Git, e o banco pode ser recriado do zero a qualquer momento com `python scrapers/load_fipe.py`. Se tiver um token da [fipe.api.br](https://fipe.api.br), cadastre como secret `FIPE_TOKEN` no repositório para ter um limite maior de requisições.
@@ -80,6 +79,8 @@ A FIPE não informa autonomia nem bateria. A autonomia vem da [tabela oficial PB
 ### Imagens
 
 **Fotos oficiais (recomendado):** coloque fotos de divulgação das montadoras em `web/static/img/modelos/<slug-do-modelo>.jpg` (ex.: `byd-dolphin.jpg`) e o crédito em `database/seeds/press_images.csv`. Elas têm prioridade sobre a Wikimedia. Veja `web/static/img/modelos/LEIA-ME.md` e a lista de slugs em `/api/models`.
+
+**Fotos da Wikimedia Commons:** para os modelos sem foto oficial, `database/seeds/commons_photos.csv` guarda o link da foto, o autor e a licença. A imagem não é baixada: o navegador do visitante abre direto da Wikimedia. `python scrapers/commons_links.py` preenche os links.
 
 **Logos das marcas:** ficam em `web/static/img/marcas/<slug-da-marca>.svg` (Simple Icons, CC0). A API devolve `logo_url` em `/api/brands`; marcas sem SVG aparecem com um selo de iniciais. Veja `web/static/img/marcas/LEIA-ME.md`.
 

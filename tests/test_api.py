@@ -83,12 +83,20 @@ def test_local_photo_overrides_wikimedia(tmp_path, monkeypatch):
 
 
 def test_every_photo_has_credit_and_source():
-    from api.main import PRESS_DIR, PRESS_EXTS, press_credits
-    credits = press_credits()
+    from api.main import CREDITS_CSV, PRESS_DIR, PRESS_EXTS, read_by_slug
+    credits = read_by_slug(CREDITS_CSV)
     for photo in PRESS_DIR.iterdir():
         if photo.suffix in PRESS_EXTS:
             row = credits.get(photo.stem)
             assert row and row["credit"] and row["source_url"].startswith("https://"), photo.name
+
+
+def test_every_model_has_photo_with_credit():
+    for m in client.get("/api/models").json():
+        page = client.get(f"/api/models/{m['model_slug']}").json()
+        assert page["image_url"] and page["image_credit"], m["model_slug"]
+        if "wikimedia.org" in page["image_url"]:
+            assert page["image_source_url"].startswith("https://commons.wikimedia.org/"), m["model_slug"]
 
 
 def test_brand_logos():
