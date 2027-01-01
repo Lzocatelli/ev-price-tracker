@@ -72,17 +72,23 @@ def test_model_page_and_html():
         assert r.status_code == 200 and "volt" in r.text
 
 
-def test_press_image_overrides_wikimedia():
-    from api.main import PRESS_DIR
-    foto = PRESS_DIR / "byd-d1.jpg"
-    foto.write_bytes(b"fake")
-    try:
-        m = client.get("/api/models/byd-d1").json()
-        assert m["image_url"] == "/static/img/modelos/byd-d1.jpg"
-        rows = client.get("/api/vehicles", params={"q": "D1", "brand": "byd"}).json()
-        assert any(r["image_url"] == "/static/img/modelos/byd-d1.jpg" for r in rows)
-    finally:
-        foto.unlink()
+def test_local_photo_overrides_wikimedia(tmp_path, monkeypatch):
+    # Pasta temporária no lugar da real: o teste não depende de quais carros já têm foto.
+    (tmp_path / "byd-d1.jpg").write_bytes(b"fake")
+    monkeypatch.setattr("api.main.PRESS_DIR", tmp_path)
+    m = client.get("/api/models/byd-d1").json()
+    assert m["image_url"] == "/static/img/modelos/byd-d1.jpg"
+    rows = client.get("/api/vehicles", params={"q": "D1", "brand": "byd"}).json()
+    assert any(r["image_url"] == "/static/img/modelos/byd-d1.jpg" for r in rows)
+
+
+def test_every_photo_has_credit_and_source():
+    from api.main import PRESS_DIR, PRESS_EXTS, press_credits
+    credits = press_credits()
+    for photo in PRESS_DIR.iterdir():
+        if photo.suffix in PRESS_EXTS:
+            row = credits.get(photo.stem)
+            assert row and row["credit"] and row["source_url"].startswith("https://"), photo.name
 
 
 def test_brand_logos():
