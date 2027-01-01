@@ -6,12 +6,6 @@ name: Fotos
 
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/adoring-brahmagupta-cvzqnu"]
-    paths:
-      - database/seeds/commons_photos.csv
-      - scrapers/fetch_commons_photos.py
-      - .github/workflows/fotos.yml
 
 permissions:
   contents: write             # para poder fazer commit das fotos
