@@ -36,14 +36,14 @@ PAUSE = 4   # segundos entre pedidos: a Wikimedia bloqueia quem tem pressa
 
 
 def get(url: str, **params) -> requests.Response:
-    """GET com pausa. No erro 429 ("devagar"), espera cada vez mais e tenta de novo."""
+    """GET com pausa. No erro 429 ("devagar"), espera o que o servidor pedir e tenta de novo."""
     for tentativa in range(1, 9):
         resp = requests.get(url, params=params or None, headers=HEADERS, timeout=40)
         if resp.status_code != 429:
             resp.raise_for_status()
             time.sleep(PAUSE)
             return resp
-        time.sleep(max(int(resp.headers.get("Retry-After", 5)), 5) * tentativa)
+        time.sleep(int(resp.headers.get("Retry-After", 5)) + tentativa)
     raise RuntimeError(f"A Wikimedia continuou recusando: {url}")
 
 
@@ -85,7 +85,11 @@ def main() -> None:
         if info is None:
             print(f"  não existe na Commons: {slug} ({r['commons_file']})")
             continue
-        img = Image.open(io.BytesIO(get(photo_url(info)).content)).convert("RGB")
+        try:
+            img = Image.open(io.BytesIO(get(photo_url(info)).content)).convert("RGB")
+        except (requests.RequestException, RuntimeError) as erro:
+            print(f"  falhou, rode de novo para tentar: {slug} ({erro})", flush=True)
+            continue
         img.thumbnail((WIDTH, WIDTH))
         img.save(PHOTO_DIR / f"{slug}.webp", quality=80, method=6)
 
