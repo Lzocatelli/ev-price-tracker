@@ -41,5 +41,6 @@ jobs:
             echo "Nenhuma foto nova."
           else
             git commit -m "Fotos da Wikimedia Commons"
+            git pull --rebase    # junta commits feitos enquanto as fotos baixavam
             git push
           fi
