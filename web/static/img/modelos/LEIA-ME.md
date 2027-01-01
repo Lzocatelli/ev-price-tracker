@@ -29,6 +29,12 @@ Adicione uma linha em `database/seeds/press_images.csv` dizendo de onde veio a f
 - Chevrolet, Renault, Kia e Hyundai: páginas dos modelos nos sites oficiais do Brasil
 - MG e Zeekr: páginas dos modelos nos sites oficiais europeus
 
-Modelos que saíram de linha (Bolt antigo, Kona EV, Q8 e-tron, Equinox EV etc.) ou sem foto oficial limpa continuam com a imagem da Wikimedia.
+## Sem foto oficial? Use a Wikimedia Commons
+
+1. Procure o carro em <https://commons.wikimedia.org> e confira se é a geração certa.
+2. Adicione uma linha em `database/seeds/commons_photos.csv` com o slug e o nome do arquivo. Use a coluna `note` quando a foto for de uma versão vendida com outro nome ou com outro motor.
+3. Rode `python scrapers/fetch_commons_photos.py` ou, no GitHub, Actions → **Fotos** → *Run workflow*.
+
+O script baixa em 1280 px, converte para `.webp` e anota autor, licença e link em `press_images.csv`. Para trocar uma foto, apague o `.webp` antigo antes de rodar.
 
 Use fotos liberadas para uso editorial e cite a fonte. Prefira imagens horizontais, de pelo menos 1600 px de largura.

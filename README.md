@@ -17,6 +17,7 @@ Plataforma para comparar preços de carros elétricos no Brasil, usando a Tabela
 | --- | --- | --- |
 | [`coleta-mensal.yml`](.github/workflows/coleta-mensal.yml) | Dia 6 de cada mês (ou no botão *Run workflow*) | Coleta a FIPE, atualiza o histórico e faz commit de `data/raw/fipe_eletricos_AAAA-MM.csv` |
 | [`testes.yml`](.github/workflows/testes.yml) | A cada push | Sobe um PostgreSQL, carrega os CSVs e roda o `pytest` |
+| [`fotos.yml`](.github/workflows/fotos.yml) | No botão *Run workflow* | Baixa da Wikimedia Commons as fotos de `commons_photos.csv` que ainda faltam e faz commit com autor e licença |
 | [`pages.yml`](.github/workflows/pages.yml) | A cada push na `main` e depois da coleta mensal | Gera a versão estática do site e publica no GitHub Pages |
 
 Cada mês vira um arquivo novo, então o histórico de preços cresce sozinho dentro do Git, e o banco pode ser recriado do zero a qualquer momento com `python scrapers/load_fipe.py`. Se tiver um token da [fipe.api.br](https://fipe.api.br), cadastre como secret `FIPE_TOKEN` no repositório para ter um limite maior de requisições.
