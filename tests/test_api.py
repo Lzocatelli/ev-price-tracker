@@ -1,5 +1,7 @@
 """Testes da API. Precisam do banco rodando e carregado (load_fipe.py)."""
 
+import re
+
 from fastapi.testclient import TestClient
 
 from api.main import app
@@ -89,3 +91,13 @@ def test_brand_logos():
     assert client.get(brands["volvo"]["logo_url"]).status_code == 200
     # Marca sem SVG fica sem logo (o site mostra um selo com as iniciais).
     assert brands["byd"]["logo_url"] is None
+
+
+def test_css_and_js_urls_change_with_content():
+    """Todo CSS/JS das páginas leva ?v=<código do conteúdo>, para o cache não servir versão antiga."""
+    for path in ["/", "/comparar", "/modelo/byd-dolphin-mini"]:
+        links = re.findall(r'(?:href|src)="(/static/[^"]+\.(?:css|js)[^"]*)"', client.get(path).text)
+        assert links
+        for link in links:
+            assert re.search(r"\?v=[0-9a-f]{8}$", link), link
+            assert client.get(link).status_code == 200

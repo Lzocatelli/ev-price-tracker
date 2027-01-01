@@ -7,6 +7,7 @@ Docs:    http://localhost:8000/docs  (Swagger gerado automaticamente)
 """
 
 import csv
+import hashlib
 from pathlib import Path
 from typing import Literal
 
@@ -68,7 +69,21 @@ app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
 # Links das páginas passam por url(): aqui o site roda na raiz, e o
 # scripts/build_static_site.py troca por uma versão com o prefixo do GitHub Pages.
-templates.env.globals.update(base="", static_site=False, url=lambda path: path)
+
+
+def asset(path: str) -> str:
+    """Endereço de um CSS/JS com um código do conteúdo: /static/js/app.js?v=3f2a9c1b
+
+    O navegador guarda CSS e JS em cache. Sem o código, logo depois de uma
+    atualização ele junta o HTML novo com o CSS antigo e a página quebra. Com o
+    código, arquivo alterado = endereço novo = o navegador baixa de novo.
+    """
+    content = (WEB_DIR / path.lstrip("/")).read_bytes()
+    url = templates.env.globals["url"]   # no site estático, acrescenta o prefixo do GitHub Pages
+    return f"{url(path)}?v={hashlib.md5(content).hexdigest()[:8]}"
+
+
+templates.env.globals.update(base="", static_site=False, url=lambda path: path, asset=asset)
 api = APIRouter(prefix="/api")
 
 # Base usada pelas listagens: o preço FIPE mais recente de cada versão,
