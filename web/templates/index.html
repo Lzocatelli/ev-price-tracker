@@ -23,32 +23,52 @@
   </div>
 </section>
 
-<section class="section" id="explorar">
+<!-- A estrada: rolar a página dirige o carro; cada modelo para no km em que a bateria acaba (js/road.js) -->
+<section class="road" id="estrada" tabindex="-1" aria-labelledby="road-title">
+  <div class="road-pin">
+    <div class="road-head">
+      <div>
+        <p class="eyebrow">01 · Autonomia</p>
+        <h2 id="road-title">Uma carga só.<br>Até onde dá?</h2>
+      </div>
+      <div class="road-read">
+        <p class="road-km"><span id="road-km">0</span><small>km</small></p>
+        <p class="road-best" id="road-best"></p>
+      </div>
+    </div>
+    <div class="road-hills" id="road-hills" aria-hidden="true"></div>
+    <div class="road-lane" aria-hidden="true"></div>
+    <div class="road-world" id="road-world">
+      <ol class="road-stops" id="road-stops"></ol>
+      <div class="road-marks" id="road-marks" aria-hidden="true"></div>
+    </div>
+    <div class="road-car" aria-hidden="true"></div>
+    <p class="road-note">
+      <span>Autonomia do Inmetro; na estrada, costuma render menos. Distâncias aproximadas a partir de São Paulo.</span>
+      <a href="#explorar">Pular para os carros ↓</a>
+    </p>
+  </div>
+</section>
+
+<section class="section" id="explorar" tabindex="-1">
   <div class="section-head reveal">
-    <p class="eyebrow">01 · Explorar</p>
+    <p class="eyebrow">02 · Explorar</p>
     <h2>Todos os elétricos,<br>do mais barato ao mais caro.</h2>
   </div>
 
-  <div class="filters reveal" id="filters">
-    <div class="chips" id="cat-chips"><button class="chip is-active" data-cat="">Todas</button></div>
+  <div class="chips" id="cat-chips" role="group" aria-label="Categoria"><button class="chip is-active" type="button" data-cat="" aria-pressed="true">Todas</button></div>
+  <div class="filters" id="filters">
     <div class="filter-row">
-      <label class="field">
+      <label class="field field-q">
         <span>Buscar</span>
-        <input type="search" id="f-q" placeholder="Dolphin, EX30…">
+        <input type="search" id="f-q" placeholder="BYD Dolphin, EX30…">
       </label>
+      <button class="btn-ghost filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-more">Filtros <b id="filter-n" hidden></b></button>
+      <div class="filter-more" id="filter-more">
       <label class="field">
         <span>Marca</span>
         <select id="f-brand"><option value="">Todas</option></select>
       </label>
-      <label class="field field-range">
-        <span>Até <b id="f-max-label">R$ 900 mil</b></span>
-        <input type="range" id="f-max" min="100000" max="900000" step="10000" value="900000">
-      </label>
-      <div class="segmented" id="f-zero">
-        <button data-zero="true" class="is-active">0 km</button>
-        <button data-zero="false">Usados</button>
-        <button data-zero="">Todos</button>
-      </div>
       <label class="field">
         <span>Ordenar</span>
         <select id="f-order">
@@ -58,26 +78,54 @@
           <option value="price_desc">Maior preço</option>
         </select>
       </label>
+      <label class="field field-range">
+        <span>Até <b id="f-max-label">R$ 900 mil</b></span>
+        <input type="range" id="f-max" min="100000" max="900000" step="10000" value="900000">
+      </label>
+      <div class="segmented" id="f-zero" role="group" aria-label="Condição">
+        <button type="button" data-zero="true">0 km</button>
+        <button type="button" data-zero="false">Usados</button>
+        <button type="button" data-zero="">Todos</button>
+      </div>
+      </div>
     </div>
   </div>
 
-  <p class="result-count" id="result-count"></p>
+  <div class="results" id="results">
+    <p class="result-count" id="result-count" role="status"></p>
+    <div class="pills" id="pills"></div>
+  </div>
   <div class="grid" id="grid"></div>
+  <div class="more" id="more" hidden>
+    <p class="muted" id="more-label"></p>
+    <div class="more-bar"><i id="more-bar"></i></div>
+    <button class="btn-ghost btn-lg" id="more-btn" type="button">Mostrar mais</button>
+  </div>
 </section>
 
-<section class="section section-alt" id="marcas">
+<section class="section section-alt" id="marcas" tabindex="-1">
   <div class="section-head reveal">
-    <p class="eyebrow">02 · Marcas frente a frente</p>
+    <p class="eyebrow">03 · Marcas frente a frente</p>
     <h2>Quem entrega mais<br>quilômetro por real.</h2>
-    <p class="section-sub">Médias dos carros 0 km das marcas com mais versões. Cada ponto do gráfico é uma versão: quanto mais para a direita e para baixo, melhor o negócio.</p>
+    <p class="section-sub">Médias dos carros 0 km das marcas com mais versões. Clique numa marca para ver os carros dela.</p>
   </div>
   <div class="brand-cards" id="brand-cards"></div>
   <div class="chart-card reveal">
     <div class="chart-head">
-      <h3>Preço × autonomia</h3>
-      <span class="muted">0 km · autonomia Inmetro</span>
+      <div>
+        <h3>Preço × autonomia</h3>
+        <p class="muted">Cada ponto é uma versão 0 km. Na linha verde estão as que ninguém bate: nenhum carro mais barato vai mais longe. Clique num ponto para abrir o modelo.</p>
+      </div>
+      <label class="field">
+        <span>Destacar marca</span>
+        <select id="chart-brand"><option value="">Nenhuma</option></select>
+      </label>
     </div>
-    <div class="chart-wrap"><canvas id="scatter"></canvas></div>
+    <div class="chart-wrap"><canvas id="scatter" role="img" aria-label="Gráfico de preço por autonomia dos carros 0 km"></canvas></div>
+    <details class="chart-table">
+      <summary>Ver a linha verde em tabela</summary>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Carro</th><th>Autonomia</th><th>Preço FIPE</th><th>R$ / km</th></tr></thead><tbody id="frontier-rows"></tbody></table></div>
+    </details>
   </div>
 </section>
 
@@ -89,4 +137,5 @@
   <a href="{{ url("/comparar") }}" class="btn btn-lg">Comparar agora <span>→</span></a>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url("/static/js/home.js") }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url("/static/js/road.js") }}"></script>
+<script src="{{ url("/static/js/home.js") }}"></script>{% endblock %}

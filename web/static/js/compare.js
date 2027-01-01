@@ -19,7 +19,9 @@ async function render(items) {
   const card = document.getElementById("history-card");
   if (!items.length) {
     box.style.setProperty("--cols", 1);
-    box.innerHTML = `<div class="compare-empty">Nada para comparar ainda.<br>Busque um carro acima ou marque <b>Comparar</b> nos cards da <a href="${page("/#explorar")}" style="color:var(--accent)">página inicial</a>.</div>`;
+    box.innerHTML = `<div class="compare-empty"><p>Nada para comparar ainda. Busque um carro acima ou comece por aqui:</p>
+      <div class="hero-ctas"><button type="button" class="btn" id="try-cheap">Os 3 modelos 0 km mais baratos</button>
+      <a class="btn-ghost" href="${page("/#explorar")}">Escolher na vitrine</a></div></div>`;
     card.hidden = true;
     return;
   }
@@ -59,7 +61,7 @@ async function render(items) {
       datasets: valid.map((v, i) => ({
         label: `${v.model} ${v.version} (${fmt.year(v)})`,
         data: months.map((m) => { const h = v.history.find((x) => x.reference_month === m); return h ? Number(h.price_brl) : null; }),
-        borderColor: palette[i], backgroundColor: palette[i], tension: 0.35, borderWidth: 2.5, pointRadius: 5, spanGaps: true,
+        borderColor: palette[i], backgroundColor: palette[i], tension: 0, borderWidth: 2, pointRadius: 5, spanGaps: true,
       })),
     },
     options: {
@@ -76,27 +78,27 @@ async function render(items) {
 
 document.addEventListener("compare:change", (e) => render(e.detail));
 
+/* Atalho da tela vazia: a versão mais barata de cada um dos 3 modelos mais baratos */
+document.getElementById("compare").addEventListener("click", async (e) => {
+  if (e.target.id !== "try-cheap") return;
+  const rows = await api("/vehicles", { zero_km: true, limit: 50 });
+  const firsts = rows.filter((v, i) => rows.findIndex((o) => o.model_slug === v.model_slug) === i);
+  Compare.save(firsts.slice(0, Compare.max).map((v) => ({ id: v.version_id, label: carLabel(v) })));
+});
+
 /* ---------- Busca para adicionar ---------- */
 const input = document.getElementById("pick-q");
-const results = document.getElementById("pick-results");
-let t;
-input.addEventListener("input", () => {
-  clearTimeout(t);
-  t = setTimeout(async () => {
-    const q = input.value.trim();
-    if (q.length < 2) { results.innerHTML = ""; return; }
-    const rows = await api("/vehicles", { q, limit: 12, order: "name" });
-    results.innerHTML = rows.map((v) => `
-      <li data-id="${v.version_id}" data-label="${v.model} ${v.version}${v.is_zero_km ? "" : ` ${v.model_year}`}">
-        <span>${v.brand} ${v.model} ${v.version} · ${fmt.year(v)}</span><b>${fmt.brlShort(v.price_brl)}</b>
-      </li>`).join("") || '<li class="muted">Nada encontrado</li>';
-  }, 200);
+const picker = searchList(input, document.getElementById("pick-results"), async (q) => {
+  if (q.length < 2) return null;
+  const rows = await api("/vehicles", { q, limit: 12, order: "name" });
+  return rows.map((v) => ({
+    html: `<span>${v.brand} ${v.model} ${v.version} · ${fmt.year(v)}</span><b>${fmt.brlShort(v.price_brl)}</b>`,
+    pick: () => {
+      if (!Compare.has(v.version_id)) Compare.toggle({ id: v.version_id, label: carLabel(v) });
+      input.value = ""; picker.close();
+    },
+  }));
 });
-results.addEventListener("click", (e) => {
-  const li = e.target.closest("li[data-id]"); if (!li) return;
-  if (!Compare.has(Number(li.dataset.id))) Compare.toggle({ id: Number(li.dataset.id), label: li.dataset.label });
-  input.value = ""; results.innerHTML = "";
-});
-document.addEventListener("click", (e) => { if (!e.target.closest("#picker")) results.innerHTML = ""; });
+document.addEventListener("click", (e) => { if (!e.target.closest("#picker")) picker.close(); });
 
 render(Compare.list());

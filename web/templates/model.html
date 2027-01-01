@@ -4,30 +4,42 @@
 <section class="model-hero" id="model-hero" data-slug="{{ slug }}">
   <div class="model-hero-img" id="model-img"></div>
   <div class="model-hero-inner">
+    <nav class="crumbs" aria-label="Você está em" id="crumbs"><a href="{{ url("/#explorar") }}">Explorar</a></nav>
     <p class="eyebrow" id="model-eyebrow">—</p>
     <h1 class="hero-title" id="model-name">Carregando…</h1>
+    <dl class="kpis" id="kpis"></dl>
+    <div class="hero-ctas" id="model-ctas"></div>
     <p class="credit" id="model-credit"></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="chart-card">
+<section class="section" id="versoes" tabindex="-1">
+  <div class="section-head">
+    <p class="eyebrow">Versões</p>
+    <h2>Todas as versões na FIPE.</h2>
+    <p class="section-sub">Escolha uma versão para ver o histórico de preço dela.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-cards" id="versions">
+      <thead><tr><th>Versão</th><th>Ano</th><th>Preço FIPE</th><th>Autonomia</th><th>Bateria</th><th>R$ / km</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="chart-card" id="hist-card">
     <div class="chart-head">
       <h3 id="hist-title">Histórico de preço</h3>
       <span class="muted" id="hist-change"></span>
     </div>
-    <div class="chart-wrap"><canvas id="history"></canvas></div>
+    <div class="chart-wrap chart-wrap-sm"><canvas id="history" role="img" aria-labelledby="hist-title"></canvas></div>
   </div>
 
-  <div class="section-head" style="margin-top:4rem">
-    <p class="eyebrow">Versões</p>
-    <h2>Todas as versões na FIPE.</h2>
-  </div>
-  <div class="table-wrap">
-    <table class="table" id="versions">
-      <thead><tr><th>Versão</th><th>Ano</th><th>Preço FIPE</th><th>Autonomia</th><th>Bateria</th><th>R$ / km</th><th></th></tr></thead>
-      <tbody></tbody>
-    </table>
+  <div id="similar" hidden>
+    <div class="section-head section-head-next">
+      <p class="eyebrow">Na mesma faixa</p>
+      <h2>Quem disputa com ele.</h2>
+    </div>
+    <div class="grid" id="similar-grid"></div>
   </div>
 </section>
 {% endblock %}

@@ -27,6 +27,13 @@ def test_filters():
     assert prices == sorted(prices)
 
 
+def test_search_matches_every_word_and_ignores_accents():
+    rows = client.get("/api/vehicles", params={"q": "byd dolphin"}).json()
+    assert rows and all(r["brand"] == "BYD" and "Dolphin" in r["model"] for r in rows)
+    assert any(r["brand"] == "Citroën" for r in client.get("/api/vehicles", params={"q": "citroen"}).json())
+    assert client.get("/api/vehicles", params={"q": "byd taycan"}).json() == []
+
+
 def test_vehicle_detail_and_history():
     first = client.get("/api/vehicles", params={"limit": 1}).json()[0]
     detail = client.get(f"/api/vehicles/{first['version_id']}").json()
