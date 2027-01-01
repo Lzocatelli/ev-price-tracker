@@ -1,0 +1,45 @@
+# Baixa as fotos listadas em database/seeds/commons_photos.csv que ainda faltam
+# e faz commit delas na mesma branch em que o workflow rodou.
+#
+# Carro novo na FIPE? Adicione uma linha no CSV e rode em Actions → Fotos → Run workflow.
+name: Fotos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/adoring-brahmagupta-cvzqnu"]
+    paths:
+      - database/seeds/commons_photos.csv
+      - scrapers/fetch_commons_photos.py
+      - .github/workflows/fotos.yml
+
+permissions:
+  contents: write             # para poder fazer commit das fotos
+
+concurrency:
+  group: fotos-${{ github.ref }}
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Baixar fotos que faltam
+        run: python scrapers/fetch_commons_photos.py
+      - name: Commit das fotos
+        if: always()          # guarda o que já baixou, mesmo se o passo anterior falhar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/static/img/modelos database/seeds/press_images.csv
+          if git diff --cached --quiet; then
+            echo "Nenhuma foto nova."
+          else
+            git commit -m "Fotos da Wikimedia Commons"
+            git push
+          fi
