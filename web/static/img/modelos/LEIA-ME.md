@@ -35,6 +35,8 @@ Adicione uma linha em `database/seeds/press_images.csv` dizendo de onde veio a f
 2. Adicione uma linha em `database/seeds/commons_photos.csv` com o slug e o nome do arquivo. Use a coluna `note` quando a foto for de uma versão vendida com outro nome ou com outro motor.
 3. Rode `python scrapers/commons_links.py`.
 
+As fotos da Wikimedia que estão nesta pasta tiveram o fundo trocado por um estúdio escuro. Por isso o crédito em `press_images.csv` termina com "fundo trocado por estúdio": a licença Creative Commons pede para avisar quando a foto foi editada. Um arquivo nesta pasta sempre vence o link.
+
 O script só preenche o link, o autor e a licença, sem baixar a imagem. Para trocar uma foto, mude o `commons_file` e apague o `image_url` da linha antes de rodar.
 
 Use fotos liberadas para uso editorial e cite a fonte. Prefira imagens horizontais, de pelo menos 1600 px de largura.
