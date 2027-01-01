@@ -14,7 +14,7 @@ import re
 import time
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import psycopg
 import requests
@@ -58,7 +58,7 @@ def page_image(title: str) -> tuple[str, str] | None:
         return None
 
     # Pede o autor e a licença ao Commons, para mostrar o crédito no site.
-    file_name = img["source"].split("?")[0].rsplit("/", 1)[-1]
+    file_name = unquote(img["source"].split("?")[0].rsplit("/", 1)[-1])
     if re.match(r"^\d+px-", file_name):
         file_name = file_name.split("-", 1)[1]
     resp = get(FILE_API, action="query", format="json", prop="imageinfo",

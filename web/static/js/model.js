@@ -80,7 +80,13 @@ Promise.all([api(`/models/${slug}`), Brands.ready]).then(([m]) => {
     const pre = new Image();
     pre.onload = () => { img.style.backgroundImage = `url("${m.image_url}")`; img.classList.add("is-loaded"); };
     pre.src = m.image_url;
-    document.getElementById("model-credit").textContent = `Foto: ${m.image_credit ?? "Wikimedia Commons"}`;
+    const credit = document.getElementById("model-credit");
+    credit.textContent = `Foto: ${m.image_credit ?? "Wikimedia Commons"}`;
+    if (m.image_source_url) {   // a licença Creative Commons pede o link para a origem
+      const a = document.createElement("a");
+      a.href = m.image_source_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "ver original ↗";
+      credit.append(" · ", a);
+    }
   }
   const tbody = document.querySelector("#versions tbody");
   tbody.innerHTML = m.versions.map((v) => `

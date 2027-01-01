@@ -42,20 +42,22 @@ def brand_logo(slug: str) -> str | None:
     return f"/static/img/marcas/{slug}.svg" if (LOGO_DIR / f"{slug}.svg").exists() else None
 
 
-def press_credits() -> dict[str, str]:
-    """Lê os créditos das fotos oficiais (slug -> texto)."""
+def press_credits() -> dict[str, dict]:
+    """Lê os créditos das fotos guardadas no repositório (slug -> linha do CSV)."""
     if not CREDITS_CSV.exists():
         return {}
     with open(CREDITS_CSV, encoding="utf-8") as f:
-        return {r["model_slug"]: r["credit"] for r in csv.DictReader(f) if r.get("model_slug")}
+        return {r["model_slug"]: r for r in csv.DictReader(f) if r.get("model_slug")}
 
 
-def with_press_image(row: dict, credits: dict[str, str]) -> dict:
-    """Se existir foto oficial em web/static/img/modelos/<slug>.*, ela vence a da Wikimedia."""
+def with_press_image(row: dict, credits: dict[str, dict]) -> dict:
+    """Se existir foto em web/static/img/modelos/<slug>.*, ela vence a da Wikimedia."""
     for ext in PRESS_EXTS:
         if (PRESS_DIR / f"{row['model_slug']}{ext}").exists():
             row["image_url"] = f"/static/img/modelos/{row['model_slug']}{ext}"
-            row["image_credit"] = credits.get(row["model_slug"], "Divulgação")
+            credit = credits.get(row["model_slug"], {})
+            row["image_credit"] = credit.get("credit") or "Divulgação"
+            row["image_source_url"] = credit.get("source_url") or None
             break
     return row
 
@@ -280,7 +282,7 @@ def get_model(slug: str, conn: psycopg.Connection = Depends(get_conn)):
     return {
         "brand": v["brand"], "brand_slug": v["brand_slug"], "model": v["model"],
         "slug": slug, "category": v["category"], "image_url": v["image_url"],
-        "image_credit": v["image_credit"], "versions": versions,
+        "image_credit": v["image_credit"], "image_source_url": v.get("image_source_url"), "versions": versions,
     }
 
 

@@ -299,6 +299,7 @@ h3 { font-size: 1.2rem; margin: 0; font-weight: 600; }
 .model-hero-img.is-loaded { transform: scale(1); opacity: 1; }
 .model-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,11,.35) 0%, rgba(7,8,11,.1) 30%, rgba(7,8,11,.72) 72%, var(--bg) 100%); }
 .model-hero-inner { position: relative; z-index: 1; }
+.credit a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .page-model .hero-title { font-size: clamp(2.6rem, 7.5vw, 6.5rem); margin: .8rem 0 1.4rem; }
 .crumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .88rem; color: #c3c8d1; margin-bottom: 1.6rem; }
 .crumbs > * + *::before { content: "/"; margin-right: .5rem; color: var(--muted); }

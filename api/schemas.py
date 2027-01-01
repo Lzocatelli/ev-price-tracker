@@ -45,6 +45,7 @@ class ModelPage(BaseModel):
     category: str | None
     image_url: str | None
     image_credit: str | None
+    image_source_url: str | None = None
     versions: list["Vehicle"]
 
 
